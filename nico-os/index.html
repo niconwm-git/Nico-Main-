@@ -836,6 +836,54 @@ body.edit-home .hs > :not(.edbar) { pointer-events: none; }
 #tList .group-h:first-child { padding-top: 4px; }
 .back { font-size: 14px; }
 .morebtn { align-self: flex-start; margin-top: 6px; padding: 7px 12px; border-radius: 999px; background: var(--card2); color: var(--ink2); font-weight: 600; font-size: 12.5px; }
+
+/* ===== Mein Tag ===== */
+.daycard { background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 10%, var(--card)), var(--card) 55%); border-color: color-mix(in srgb, var(--accent) 25%, var(--line)); }
+.dayacts { display: flex; gap: 6px; margin-left: auto; }
+#dayDate { margin-left: 0; margin-right: 0; }
+.daysum { font-size: 15px; line-height: 1.5; color: var(--ink); }
+.daysum b { color: var(--accent); }
+.daygrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 900px) { .daygrid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 28px; } }
+.tl { display: flex; flex-direction: column; position: relative; }
+.tlall { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.tlchip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: var(--card2); font-size: 12.5px; font-weight: 600; }
+.tlchip svg.i { width: 14px; height: 14px; color: var(--accent); }
+.tlchip.trip svg.i { color: var(--trip); }
+.tlpart { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); padding: 12px 0 4px 58px; }
+.tlpart:first-child { padding-top: 2px; }
+.tlrow { display: grid; grid-template-columns: 44px 26px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 5px 0; position: relative; }
+.tlrow::before { content: ""; position: absolute; left: 56px; top: -6px; bottom: -6px; width: 2px; background: var(--line); z-index: 0; }
+.tlt { font-size: 13px; font-weight: 700; text-align: right; color: var(--ink2); }
+.tldot { position: relative; z-index: 1; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--card2); color: var(--ink2); border: 1px solid var(--line); }
+.tldot svg.i { width: 14px; height: 14px; }
+.tlrow.work .tldot { color: var(--work); border-color: color-mix(in srgb, var(--work) 40%, var(--line)); }
+.tlrow.meal .tldot { color: var(--life); }
+.tlrow.trip .tldot { color: var(--trip); }
+.tlrow.ev .tldot { color: var(--accent); }
+.tldot.ck2 { border: 1.6px solid var(--life); background: var(--card); color: #111; }
+.tldot.ck2.on { background: var(--ok); border-color: var(--ok); }
+.tlbody { text-align: left; min-width: 0; display: flex; flex-direction: column; }
+.tlbody b { font-weight: 600; font-size: 14.5px; }
+.tlbody span { font-size: 12.5px; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tlrow.past, .tlrow.done { opacity: .5; }
+.tlrow.done .tlbody b { text-decoration: line-through; }
+.tlrow.now .tlbody b { color: var(--accent); }
+.tlrow.now .tldot { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); border-color: var(--accent); }
+.tlnow { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: center; padding: 3px 0; position: relative; z-index: 2; }
+.tlnow span { font-size: 11px; font-weight: 800; color: var(--accent); text-align: right; }
+.tlnow i { height: 2px; background: var(--accent); border-radius: 2px; position: relative; box-shadow: 0 0 10px var(--accent); }
+.tlnow i::before { content: ""; position: absolute; left: 8px; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.dayside { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.dayside .subhead:first-child { padding-top: 0; }
+.rlist { display: flex; flex-direction: column; gap: 8px; }
+.rrow { display: grid; grid-template-columns: 82px 82px minmax(0, 1fr); gap: 6px; align-items: center; background: var(--card2); border-radius: 12px; padding: 8px; }
+.rrow input, .rrow select { background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 7px 8px; font-size: 14px; min-width: 0; width: 100%; color: var(--ink); }
+.rrow .rtitle { grid-column: 3; }
+.rrow select { grid-column: span 1; }
+.rrow select:first-of-type { grid-column: 1 / span 1; }
+.rrow .edb { justify-self: end; }
+@media (max-width: 480px) { .rrow { grid-template-columns: 1fr 1fr; } .rrow .rtitle { grid-column: 1 / -1; } }
 </style>
 
 <div class="topbar" id="topbar" aria-hidden="true"></div>
@@ -860,6 +908,11 @@ body.edit-home .hs > :not(.edbar) { pointer-events: none; }
     <div class="edhint" id="hEditHint" hidden>Bereiche am Griff ziehen oder mit den Pfeilen verschieben. Namen antippen zum Umbenennen, Auge zum Aus- und Einblenden.</div>
     <div class="hsecs" id="hSecs">
       <div class="hs wide" data-sec="overview"><div class="ov" id="hOv"><span class="ovt"><span class="sk" style="width:60%"></span></span><span class="ovt"><span class="sk" style="width:60%"></span></span><span class="ovt"><span class="sk" style="width:60%"></span></span><span class="ovt"><span class="sk" style="width:60%"></span></span></div></div>
+      <div class="hs wide" data-sec="tag"><div class="card daycard">
+        <div class="card-h"><h2><span data-t="tag">Mein Tag</span></h2><span class="cnt" id="dayDate"></span><div class="dayacts"><button class="minibtn" type="button" id="dayPlan" hidden>Tag planen</button><button class="minibtn" type="button" id="dayEdit">Ablauf</button></div></div>
+        <div class="daysum" id="daySum"></div>
+        <div class="daygrid"><div class="tl" id="dayTl"></div><div class="dayside" id="daySide"></div></div>
+      </div></div>
       <div class="hs wide" data-sec="next"><button class="nextbar" id="hNext" type="button" hidden></button></div>
       <div class="hs" data-sec="fokus"><div class="card">
         <div class="card-h"><h2><span data-t="fokus">To-dos</span></h2><span class="cnt" id="tSub"></span></div>
@@ -1191,7 +1244,7 @@ body.edit-home .hs > :not(.edbar) { pointer-events: none; }
 
     const card = $("hTripCard");
     card.parentElement.classList.toggle("nodata", !onTrip); if (onTrip) $("hTrip").replaceChildren(...tripWidget(tr, 3));
-    renderMealWidget(); renderHabitWidget(); applyHomeLayout();
+    renderMealWidget(); renderHabitWidget(); renderDay(); applyHomeLayout();
     $("hProjects").replaceChildren(...sortedProjects().map(projCard), h("button", { class: "pc add", type: "button", onclick: () => projectSheet() }, icon("plus"), "Projekt"));
   }
   function projCard(p) {
@@ -1414,7 +1467,7 @@ body.edit-home .hs > :not(.edbar) { pointer-events: none; }
   function layoutOf(key, defs) {
     const L = ((meta("layout") || {})[key]) || []; const out = [];
     L.forEach((l) => { const d = defs.find((x) => x[0] === l.id); if (d && !out.find((o) => o.id === l.id)) out.push({ id: l.id, def: d[1], title: l.title || d[1], hidden: !!l.hidden }); });
-    defs.forEach((d) => { if (!out.find((o) => o.id === d[0])) out.push({ id: d[0], def: d[1], title: d[1], hidden: false }); });
+    defs.forEach((d, di) => { if (out.find((o) => o.id === d[0])) return; const pi = di > 0 ? out.findIndex((o) => o.id === defs[di - 1][0]) : -1; out.splice(pi + 1, 0, { id: d[0], def: d[1], title: d[1], hidden: false }); });
     return out;
   }
   async function saveLayout(key, list) {
@@ -1437,7 +1490,7 @@ body.edit-home .hs > :not(.edbar) { pointer-events: none; }
       h("button", { class: "edb", type: "button", "aria-label": "Nach unten", onclick: () => mv(1) }, icon("adown")),
       h("button", { class: "edb" + (l.hidden ? " off" : ""), type: "button", "aria-label": l.hidden ? "Einblenden" : "Ausblenden", onclick: () => { l.hidden = !l.hidden; saveLayout(key, L); } }, icon(l.hidden ? "eyeoff" : "eye")));
   }
-  const HOME_SECS = [["overview", "Überblick"], ["next", "Als Nächstes"], ["fokus", "To-dos"], ["agenda", "Kalender"], ["essen", "Essen"], ["habits", "Gewohnheiten"], ["reise", "Reise"], ["projekte", "Projekte"]];
+  const HOME_SECS = [["overview", "Überblick"], ["tag", "Mein Tag"], ["next", "Als Nächstes"], ["fokus", "To-dos"], ["agenda", "Kalender"], ["essen", "Essen"], ["habits", "Gewohnheiten"], ["reise", "Reise"], ["projekte", "Projekte"]];
   let editHome = false, editMenu = false;
   function applyHomeLayout() {
     const box = $("hSecs"); const L = layoutOf("home", HOME_SECS);
@@ -1452,6 +1505,74 @@ body.edit-home .hs > :not(.edbar) { pointer-events: none; }
     if (editHome) makeSortable(box, ".hs", ".grip", (ids) => { const n = ids.map((id) => L.find((l) => l.id === id)).filter(Boolean); saveLayout("home", n); });
   }
 
+
+  /* ---------- Mein Tag ---------- */
+  const routine = () => { const r = meta("routine"); return r && Array.isArray(r.items) ? r.items : []; };
+  const routOn = (it, d) => { const wd = P(d).getDay(); return it.days === "werktags" ? wd >= 1 && wd <= 5 : it.days === "wochenende" ? wd === 0 || wd === 6 : true; };
+  const dayPart = (hm) => { const H = +hm.slice(0, 2); return H < 11 ? "Morgens" : H < 14 ? "Mittags" : H < 18 ? "Nachmittags" : "Abends"; };
+  function renderDay() {
+    const tl = $("dayTl"); if (!tl) return;
+    const ln = localNow(TZ), t = ln.date, w = whereNow();
+    $("dayDate").textContent = fmt(t, { weekday: "long", day: "numeric", month: "long" });
+    $("dayPlan").hidden = !sample;
+    const items = [];
+    routine().filter((it) => routOn(it, t)).forEach((it) => items.push({ t: it.time, end: it.end, title: it.title, sub: it.end ? "bis " + it.end : "", icon: it.area === "arbeit" ? "briefcase" : "repeat", cls: it.area === "arbeit" ? "work" : "rout", fn: routineSheet }));
+    mealSlots().forEach((sl) => { const m = mealOf(t, sl.id) || {}; items.push({ t: sl.time, title: sl.name, sub: m.what || "noch nichts geplant", icon: "food", cls: "meal", done: !!m.eaten, fn: () => mealSheet(t, sl), tog: () => { buzz(); setMeal(t, sl.id, { eaten: !m.eaten }); } }); });
+    evOn(t).forEach((e) => items.push({ t: e.start || "", end: e.end, title: e.title, sub: [e.end && e.start ? "bis " + e.end : null, e.location].filter(Boolean).join(" · "), icon: isTrip(e) ? "plane" : "cal", cls: isTrip(e) ? "trip" : areaOf(e) === "arbeit" ? "work" : "ev", fn: () => eventSheet(e) }));
+    const st = stationOn(t), sp = stationOn(iso(add(P(t), -1)));
+    if (st && sp && st.id !== sp.id) items.push({ t: "", title: "Ankunft in " + st.name, sub: st.sub || "", icon: "plane", cls: "trip" });
+    const allday = items.filter((i) => !i.t), timed = items.filter((i) => i.t).sort((a, b) => a.t.localeCompare(b.t));
+    // Zusammenfassung
+    const tasks = S.tasks.filter((x) => !x.done && (!x.due || x.due <= t)).sort(sortT);
+    const evN = evOn(t).length; const nxt = timed.find((i) => i.t >= ln.hm && !i.done);
+    const habOpen = S.habits.filter((hb) => activeOn(hb, t) && !hDone(hb.id, t));
+    $("daySum").replaceChildren(
+      h("b", { text: (ln.h < 5 ? "Noch wach? " : ln.h < 11 ? "Guten Morgen! " : ln.h < 18 ? "" : "Guten Abend! ") }),
+      (w.st ? "Du bist in " + w.place + (dd(t, w.st.to) > 0 ? " (noch " + dd(t, w.st.to) + (dd(t, w.st.to) === 1 ? " Nacht). " : " Nächte). ") : ". ") : "") +
+      (evN ? evN + (evN === 1 ? " Termin" : " Termine") : "Keine Termine") + ", " + (tasks.length ? tasks.length + (tasks.length === 1 ? " Aufgabe" : " Aufgaben") : "keine Aufgaben") + (habOpen.length ? ", " + habOpen.length + " Gewohnheiten offen" : "") + "." +
+      (nxt ? " Als Nächstes um " + nxt.t + ": " + nxt.title + "." : ""));
+    // Zeitleiste
+    tl.replaceChildren();
+    if (allday.length) tl.append(h("div", { class: "tlall" }, allday.map((i) => h("button", { type: "button", class: "tlchip " + i.cls, onclick: i.fn || null }, icon(i.icon), i.title))));
+    let part = null, nowPlaced = false;
+    const nowRow = () => h("div", { class: "tlnow" }, h("span", { text: ln.hm }), h("i"));
+    for (const it of timed) {
+      const p = dayPart(it.t);
+      if (!nowPlaced && it.t > ln.hm) { if (p !== part) { tl.append(h("div", { class: "tlpart", text: p })); part = p; } tl.append(nowRow()); nowPlaced = true; }
+      if (p !== part) { tl.append(h("div", { class: "tlpart", text: p })); part = p; }
+      const isNow = it.t <= ln.hm && it.end && it.end > ln.hm; const past = !isNow && (it.end || it.t) < ln.hm;
+      tl.append(h("div", { class: "tlrow " + it.cls + (it.done ? " done" : "") + (past ? " past" : "") + (isNow ? " now" : "") },
+        h("span", { class: "tlt", text: it.t }),
+        it.tog ? h("button", { class: "tldot ck2" + (it.done ? " on" : ""), type: "button", "aria-label": (it.done ? "Nicht erledigt: " : "Erledigt: ") + it.title, onclick: it.tog }, it.done ? icon("tick") : null) : h("span", { class: "tldot" }, icon(it.icon)),
+        h("button", { class: "tlbody", type: "button", onclick: it.fn || null }, h("b", { text: it.title }), it.sub ? h("span", { text: it.sub }) : null),
+        isNow ? h("span", { class: "mbadge ok", text: "jetzt" }) : null));
+    }
+    if (!nowPlaced) tl.append(nowRow());
+    if (!routine().length) tl.append(h("button", { class: "emptybtn", type: "button", onclick: routineSheet }, icon("plus"), "Tagesablauf festlegen, z. B. 09:00–17:00 Arbeit, 15:00 Kaffee"));
+    // Seite: Aufgaben + Gewohnheiten
+    const side = $("daySide");
+    const tk = tasks.slice(0, 5);
+    side.replaceChildren(
+      h("div", { class: "subhead" }, icon("check"), "Heute erledigen", tasks.length > 5 ? h("button", { class: "link", type: "button", style: "margin-left:auto;text-transform:none;letter-spacing:0", onclick: () => goSec("fokus") }, "alle " + tasks.length) : null),
+      tk.length ? h("div", { class: "todos" }, tk.map(todoRow)) : h("div", { class: "free", style: "padding-left:0", text: "Nichts offen für heute." }),
+      h("div", { class: "subhead" }, icon("repeat"), "Gewohnheiten"),
+      S.habits.length ? h("div", { class: "hchips" }, habitsSorted().filter((hb) => activeOn(hb, t)).map((hb) => habitChip(hb, t))) : h("button", { class: "emptybtn", type: "button", onclick: () => habitSheet() }, icon("plus"), "Erste Gewohnheit anlegen"),
+      h("button", { class: "morebtn", type: "button", onclick: () => { const i = $("cmdIn"); i.value = "Heute "; i.focus(); window.scrollTo({ top: 0, behavior: "smooth" }); } }, "+ Zum Tag hinzufügen"));
+  }
+  function routineSheet() {
+    let items = routine().map((x) => ({ ...x })); const list = h("div", { class: "rlist" });
+    const paint = () => list.replaceChildren(...items.map((it, i) => h("div", { class: "rrow" },
+      h("input", { type: "time", value: it.time || "", "aria-label": "Beginn", oninput: (e) => { it.time = e.target.value; } }),
+      h("input", { type: "time", value: it.end || "", "aria-label": "Ende (optional)", oninput: (e) => { it.end = e.target.value; } }),
+      h("input", { class: "rtitle", value: it.title || "", placeholder: "z. B. Arbeit, Kaffee, Sport", "aria-label": "Titel", oninput: (e) => { it.title = e.target.value; } }),
+      h("select", { "aria-label": "Tage", onchange: (e) => { it.days = e.target.value; } }, [["taeglich", "täglich"], ["werktags", "Mo–Fr"], ["wochenende", "Sa–So"]].map(([v, l]) => h("option", { value: v, selected: (it.days || "taeglich") === v }, l))),
+      h("select", { "aria-label": "Bereich", onchange: (e) => { it.area = e.target.value; } }, [["privat", "Privat"], ["arbeit", "Arbeit"]].map(([v, l]) => h("option", { value: v, selected: (it.area || "privat") === v }, l))),
+      h("button", { class: "edb", type: "button", "aria-label": "Entfernen", onclick: () => { items.splice(i, 1); paint(); } }, icon("trash")))),
+      h("button", { class: "emptybtn", type: "button", onclick: () => { items.push({ time: "09:00", end: "", title: "", days: "taeglich", area: "privat" }); paint(); } }, icon("plus"), "Block hinzufügen"));
+    paint();
+    sheet("Tagesablauf", [h("div", { class: "small muted", text: "Feste Blöcke, die jeden Tag (oder nur werktags) in „Mein Tag“ erscheinen. Mahlzeiten kommen automatisch aus dem Essensplan." }), list],
+      [{ label: "Sichern", pri: true, run: async () => { const clean = items.filter((x) => x.title && x.title.trim() && x.time).map((x) => ({ time: x.time, end: x.end || null, title: x.title.trim(), days: x.days || "taeglich", area: x.area || "privat" })).sort((a, b) => a.time.localeCompare(b.time)); if (db) await db.collection("meta").doc("routine").set({ items: clean }); else { mem.meta.set("routine", { items: clean }); pull("meta"); } toast("Tagesablauf gespeichert"); } }], { noFocus: true });
+  }
   /* ---------- Gewohnheiten ---------- */
   const habitsSorted = () => S.habits.slice().sort((a, b) => ((a.order ?? 1e9) - (b.order ?? 1e9)) || (a.createdAt || "").localeCompare(b.createdAt || ""));
   const activeOn = (hb, d) => !hb.days || !hb.days.length || hb.days.includes(P(d).getDay());
@@ -1476,7 +1597,7 @@ body.edit-home .hs > :not(.edbar) { pointer-events: none; }
     const t = today(); const list = habitsSorted(); const act = list.filter((hb) => activeOn(hb, t)); const done = act.filter((hb) => hDone(hb.id, t)).length;
     $("gSub").textContent = list.length ? done + "/" + act.length + " heute" : "";
     // Woche: 7 Tage x Gewohnheiten
-    const ws = mon(P(t)); const wk = $("gWeek");
+    const ws = mon(P(t)); const wk = $("gWeek"); wk.closest(".hs").classList.toggle("nodata", !list.length);
     wk.replaceChildren(
       h("div", { class: "hwgrid", style: `--n:${7}` }, h("span"), ...WD.map((w, i) => h("span", { class: "hwd" + (iso(add(ws, i)) === t ? " today" : ""), text: w })),
         ...list.flatMap((hb) => [h("span", { class: "hwn", text: hb.name }), ...WD.map((_, i) => { const d = iso(add(ws, i)); const on = hDone(hb.id, d); const act2 = activeOn(hb, d);
@@ -1740,6 +1861,8 @@ body.edit-home .hs > :not(.edbar) { pointer-events: none; }
     const iv = setInterval(() => { if (dict) { wire(); clearInterval(iv); } }, 500); setTimeout(() => clearInterval(iv), 15000);
   })();
   $("sideNew").onclick = () => openCompose();
+  $("dayEdit").onclick = () => routineSheet();
+  $("dayPlan").onclick = () => { const i = $("cmdIn"); i.value = "Plane meinen heutigen Tag: verteile meine offenen Aufgaben für heute sinnvoll als Zeitblöcke (Termine) um meinen Tagesablauf und die Mahlzeiten herum."; $("cmd").requestSubmit(); };
   $("hEdit").onclick = () => { editHome = !editHome; buzz(); renderHome(); };
   $("mEdit").onclick = () => { editMenu = !editMenu; buzz(); renderMenu(); };
   $("gAdd").append(icon("plus")); $("gAdd").onclick = () => habitSheet();
@@ -1772,7 +1895,8 @@ body.edit-home .hs > :not(.edbar) { pointer-events: none; }
     const tr = trip(); const route = tr ? tr.stations.filter((s) => s.to >= t).map((s) => `${s.name} ${s.from}–${s.to} (${s.status})`).join("; ") : "keine";
     const hab = habitsSorted().map((hb) => `- ${hb.name}: heute ${hDone(hb.id, t) ? "erledigt" : activeOn(hb, t) ? "offen" : "frei"}, Serie ${streak(hb)}`);
     const ml = [0, 1].flatMap((k) => { const d = iso(add(P(t), k)); return mealSlots().map((sl) => { const m = mealOf(d, sl.id) || {}; return `- ${d} ${sl.time} ${sl.name} [${sl.id}]: ${m.what || "–"}${m.eaten ? " (gegessen)" : ""}`; }); });
-    return `GEWOHNHEITEN:\n${L(hab)}\n\nESSEN:\n${L(ml)}\n\nHeute: ${fmt(t, { weekday: "long" })}, ${t}, KW ${kw(P(t))}. Nico ist gerade in ${w.place} (Ortszeit ${timeIn(w.tz)}).\nREISE-ROUTE: ${route}\n\nAUFGABEN:\n${L(tasks)}\n\nTERMINE:\n${L(evs)}\n\nPROJEKTE:\n${L(ps)}`;
+    const rt = routine().map((r) => `- ${r.time}${r.end ? "-" + r.end : ""} ${r.title} (${r.days || "taeglich"})`);
+    return `TAGESABLAUF:\n${L(rt)}\n\nGEWOHNHEITEN:\n${L(hab)}\n\nESSEN:\n${L(ml)}\n\nHeute: ${fmt(t, { weekday: "long" })}, ${t}, KW ${kw(P(t))}. Nico ist gerade in ${w.place} (Ortszeit ${timeIn(w.tz)}).\nREISE-ROUTE: ${route}\n\nAUFGABEN:\n${L(tasks)}\n\nTERMINE:\n${L(evs)}\n\nPROJEKTE:\n${L(ps)}`;
   }
   async function runCommand(ta, ans, send, close, tok) {
     const text = ta.value.trim(); if (!text || busy) return;
