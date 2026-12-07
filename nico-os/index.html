@@ -795,6 +795,47 @@ body.edit-home .hs > :not(.edbar) { pointer-events: none; }
 .calmeal { display: grid; grid-template-columns: 42px auto minmax(0, 1fr); gap: 8px; align-items: baseline; text-align: left; font-size: 13px; padding: 4px 0; }
 .calmeal span:last-child { color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .calmeal.on b { text-decoration: line-through; color: var(--ink3); }
+
+/* ===== Ein Bildschirm ===== */
+.side, .tabbar { display: none !important; }
+.app { max-width: 1440px !important; margin: 0 auto !important; padding-block: 10px 48px !important; padding-left: max(16px, env(safe-area-inset-left, 0px)) !important; padding-right: max(16px, env(safe-area-inset-right, 0px)) !important; }
+@media (min-width: 1024px) { .app { padding-left: 28px !important; padding-right: 28px !important; } .topbar { left: 0; } .hdr .round.ink { display: grid; } .toast { left: 50%; bottom: 24px; } }
+.big { font-size: 26px; }
+.hsecs { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@media (min-width: 760px) { .hsecs { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; } }
+@media (min-width: 1180px) { .hsecs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.hs.wide { grid-column: 1 / -1; }
+.hs.flash > .card, .hs.flash > .ov { box-shadow: 0 0 0 2px var(--accent), 0 0 30px -8px var(--accent); transition: box-shadow .3s; }
+.card { padding: 15px 16px; gap: 10px; }
+.card-h h2 { font-size: 16.5px; }
+.card-h .cnt { margin-right: auto; margin-left: -2px; }
+/* Eingabezeile */
+.cmdbar { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 8px; border-radius: 18px; background: linear-gradient(180deg, color-mix(in srgb, var(--card) 90%, #fff 4%), var(--card)); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); box-shadow: 0 10px 30px -16px color-mix(in srgb, var(--accent) 70%, transparent), inset 0 1px 0 rgba(255,255,255,.06); }
+.cmdbar:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent), 0 10px 30px -16px var(--accent); }
+.cspark { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); flex: none; }
+.cspark svg.i { width: 18px; height: 18px; stroke-width: 2.4; }
+.cmdbar input { flex: 1; min-width: 0; border: 0; background: transparent; outline: none; font-size: 15.5px; padding: 8px 2px; }
+.cmic, .csend { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex: none; }
+.cmic { background: var(--card2); }
+.cmic.live { background: var(--today); color: #fff; animation: pulse 1.3s infinite; }
+.csend { background: var(--accent); color: var(--accent-ink); }
+.csend:disabled { opacity: .5; }
+.cmic svg.i, .csend svg.i { width: 19px; height: 19px; }
+/* Kalender im Karten-Layout */
+.mtitle.sm { font-size: 15px; font-weight: 700; gap: 4px; color: var(--ink2); }
+.mtitle.sm svg.i { width: 15px; height: 15px; }
+.calhead { flex-wrap: wrap; gap: 8px; }
+#cBody { display: flex; flex-direction: column; gap: 8px; }
+#cBody > .card-h h2::before { display: none; }
+#cBody > .card-h h2 { font-size: 14px; }
+.hdr-act .round, #gAdd { width: 32px; height: 32px; }
+#gAdd { margin-left: auto; }
+.more30 summary { cursor: pointer; font-size: 12.5px; color: var(--ink3); font-weight: 600; padding: 4px 0; list-style: none; }
+.more30 summary::before { content: "›  "; }
+.more30[open] summary::before { content: "⌄  "; }
+#tList .group-h:first-child { padding-top: 4px; }
+.back { font-size: 14px; }
+.morebtn { align-self: flex-start; margin-top: 6px; padding: 7px 12px; border-radius: 999px; background: var(--card2); color: var(--ink2); font-weight: 600; font-size: 12.5px; }
 </style>
 
 <div class="topbar" id="topbar" aria-hidden="true"></div>
@@ -813,65 +854,54 @@ body.edit-home .hs > :not(.edbar) { pointer-events: none; }
       <div class="l"><h1 class="big" id="hHello">Hallo, Nico</h1><div class="subline" id="hSub">&nbsp;</div></div>
       <div class="hdr-act"><button class="round" type="button" id="hEdit" aria-label="Startseite anpassen"></button><button class="round" type="button" data-search aria-label="Suchen"></button><a class="round ink" href="#menu" aria-label="Menü">N</a></div>
     </header>
+    <form class="cmdbar" id="cmd"><span class="cspark" aria-hidden="true"></span><input id="cmdIn" placeholder="Was steht an? Termin, Aufgabe, Essen, Gewohnheit …" autocomplete="off" aria-label="Was steht an?"><button type="button" class="cmic" id="cmdMic" aria-label="Sprechen" hidden></button><button type="submit" class="csend" id="cmdSend" aria-label="Ausführen"></button></form>
+    <div class="tokens" id="cmdTok"></div>
+    <div class="answer" id="cmdAns" hidden></div>
     <div class="edhint" id="hEditHint" hidden>Bereiche am Griff ziehen oder mit den Pfeilen verschieben. Namen antippen zum Umbenennen, Auge zum Aus- und Einblenden.</div>
     <div class="hsecs" id="hSecs">
       <div class="hs wide" data-sec="overview"><div class="ov" id="hOv"><span class="ovt"><span class="sk" style="width:60%"></span></span><span class="ovt"><span class="sk" style="width:60%"></span></span><span class="ovt"><span class="sk" style="width:60%"></span></span><span class="ovt"><span class="sk" style="width:60%"></span></span></div></div>
       <div class="hs wide" data-sec="next"><button class="nextbar" id="hNext" type="button" hidden></button></div>
       <div class="hs" data-sec="fokus"><div class="card">
-        <div class="card-h"><h2><span data-t="fokus">Fokus</span> <span class="cnt" id="hTodoCnt"></span></h2><a class="link" href="#todo">Alle</a></div>
-        <div class="todos" id="hTodos"><span class="sk" style="width:80%"></span></div>
-        <form class="addrow" id="hAdd"><input id="hAddIn" placeholder="Aufgabe hinzufügen …" autocomplete="off" aria-label="Neue Aufgabe"><button type="submit" aria-label="Hinzufügen"></button></form>
-        <div class="tokens" id="hTok"></div>
+        <div class="card-h"><h2><span data-t="fokus">To-dos</span></h2><span class="cnt" id="tSub"></span></div>
+        <form class="addrow" id="tAdd"><input id="tAddIn" placeholder="Neue Aufgabe … „morgen“, „Fr“, „!“, „#arbeit“" autocomplete="off" aria-label="Neue Aufgabe"><button type="submit" aria-label="Hinzufügen"></button></form>
+        <div class="tokens" id="tTok"></div>
+        <div class="filters" id="tFilter"></div>
+        <div id="tNext"></div>
+        <div class="todos" id="tList"></div>
+      </div></div>
+      <div class="hs" data-sec="agenda"><div class="card">
+        <div class="card-h"><h2><span data-t="agenda">Kalender</span></h2><button class="mtitle sm" id="cTitle" type="button" aria-expanded="false" aria-label="Monatsansicht umschalten"></button></div>
+        <div class="calhead">
+          <div class="seg" id="cMode" role="group" aria-label="Ansicht"><button type="button" data-m="liste" aria-pressed="true">Liste</button><button type="button" data-m="tag" aria-pressed="false">Tag</button><button type="button" data-m="monat" aria-pressed="false">Monat</button></div>
+          <div class="calnav"><button class="round" id="cPrev" type="button" aria-label="Zurück"></button><button class="pillbtn" id="cToday" type="button">Heute</button><button class="round" id="cNext" type="button" aria-label="Weiter"></button></div>
+        </div>
+        <div id="cYear" class="small faint"></div>
+        <div id="cTop"></div>
+        <div id="cBody"></div>
       </div></div>
       <div class="hs" data-sec="essen"><div class="card">
-        <div class="card-h"><h2><span data-t="essen">Essen</span></h2><a class="link" href="#essen">Plan</a></div>
+        <div class="card-h"><h2><span data-t="essen">Essen</span></h2><a class="link" href="#essen">Wochenplan</a></div>
         <div id="hMeal"></div>
       </div></div>
       <div class="hs" data-sec="habits"><div class="card">
-        <div class="card-h"><h2><span data-t="habits">Gewohnheiten</span> <span class="cnt" id="hHabCnt"></span></h2><a class="link" href="#gewohnheiten">Alle</a></div>
-        <div id="hHabits"></div>
-      </div></div>
-      <div class="hs" data-sec="agenda"><div class="card">
-        <div class="card-h"><h2><span data-t="agenda">Agenda</span></h2>
-          <div class="seg" id="hArea" role="group" aria-label="Bereich"><button type="button" data-a="alle" aria-pressed="true">Alle</button><button type="button" data-a="arbeit" aria-pressed="false">Arbeit</button><button type="button" data-a="privat" aria-pressed="false">Privat</button></div>
-        </div>
-        <div class="agenda" id="hAgenda"><span class="sk" style="width:70%"></span></div>
+        <div class="card-h"><h2><span data-t="habits">Gewohnheiten</span></h2><span class="cnt" id="gSub"></span><button class="round" type="button" id="gAdd" aria-label="Gewohnheit hinzufügen"></button></div>
+        <div id="gWeek"></div>
+        <details class="more30"><summary>30-Tage-Übersicht</summary><div class="hlist" id="gList"></div></details>
       </div></div>
       <div class="hs" data-sec="reise"><div class="card" id="hTripCard">
         <div class="card-h"><h2><span data-t="reise">Reise</span></h2><a class="link" href="#projekt-reise">Details</a></div>
         <div id="hTrip" style="display:flex;flex-direction:column;gap:12px"></div>
       </div></div>
       <div class="hs wide" data-sec="projekte">
-        <div class="sec"><span data-t="projekte">Projekte</span> <a class="link" href="#projekte">Alle</a></div>
+        <div class="sec"><span data-t="projekte">Projekte</span></div>
         <div class="pstrip" id="hProjects"></div>
       </div>
     </div>
   </section>
 
-  <section class="view" id="v-kalender" hidden aria-label="Kalender">
-    <header class="hdr">
-      <div class="l"><div class="eyebrow" id="cYear">&nbsp;</div><button class="mtitle" id="cTitle" type="button" aria-expanded="false" aria-label="Monatsansicht umschalten"></button></div>
-      <div class="hdr-act"><button class="round" type="button" data-search aria-label="Suchen"></button><a class="round ink" href="#menu" aria-label="Menü">N</a></div>
-    </header>
-    <div class="calhead">
-      <div class="seg" id="cMode" role="group" aria-label="Ansicht"><button type="button" data-m="liste" aria-pressed="true">Liste</button><button type="button" data-m="tag" aria-pressed="false">Tag</button><button type="button" data-m="monat" aria-pressed="false">Monat</button></div>
-      <div class="calnav"><button class="round" id="cPrev" type="button" aria-label="Zurück"></button><button class="pillbtn" id="cToday" type="button">Heute</button><button class="round" id="cNext" type="button" aria-label="Weiter"></button></div>
-    </div>
-    <div class="card" id="cTop"></div>
-    <div class="card" id="cBody"></div>
-  </section>
 
-  <section class="view" id="v-todo" hidden aria-label="To-dos">
-    <header class="hdr">
-      <div class="l"><h1 class="big">To-dos</h1><div class="subline" id="tSub">&nbsp;</div></div>
-      <div class="hdr-act"><button class="round" type="button" data-search aria-label="Suchen"></button><a class="round ink" href="#menu" aria-label="Menü">N</a></div>
-    </header>
-    <form class="addrow raised" id="tAdd"><input id="tAddIn" placeholder="Neue Aufgabe … „morgen“, „Fr“, „12.12.“, „!“, „#arbeit“" autocomplete="off" aria-label="Neue Aufgabe"><button type="submit" aria-label="Hinzufügen"></button></form>
-    <div class="tokens" id="tTok"></div>
-    <div class="filters" id="tFilter"></div>
-    <div id="tNext"></div>
-    <div class="card"><div class="todos" id="tList"></div><div class="gesture-hint">Nach rechts wischen: erledigt · nach links: morgen oder löschen</div></div>
-  </section>
+
+
 
   <section class="view" id="v-projekte" hidden aria-label="Projekte">
     <div id="pIndex" class="view">
@@ -884,33 +914,24 @@ body.edit-home .hs > :not(.edbar) { pointer-events: none; }
     <div id="pDetail" class="view" hidden></div>
   </section>
 
-  <section class="view" id="v-gewohnheiten" hidden aria-label="Gewohnheiten">
-    <header class="hdr"><div class="l"><h1 class="big">Gewohnheiten</h1><div class="subline" id="gSub">&nbsp;</div></div>
-      <div class="hdr-act"><button class="round" type="button" id="gAdd" aria-label="Gewohnheit hinzufügen"></button><a class="round ink" href="#menu" aria-label="Menü">N</a></div></header>
-    <div class="hweek card" id="gWeek"></div>
-    <div class="card"><div class="card-h"><h2>Übersicht · 30 Tage</h2></div><div class="hlist" id="gList"></div></div>
-  </section>
+
 
   <section class="view" id="v-essen" hidden aria-label="Essen">
+    <a class="back" href="#heute">‹ Übersicht</a>
     <header class="hdr"><div class="l"><h1 class="big">Essen</h1><div class="subline" id="eSub">&nbsp;</div></div>
       <div class="hdr-act"><button class="round" type="button" id="eTimes" aria-label="Essenszeiten"></button><a class="round ink" href="#menu" aria-label="Menü">N</a></div></header>
     <div id="eBody" class="view"></div>
   </section>
 
   <section class="view" id="v-menu" hidden aria-label="Menü">
+    <a class="back" href="#heute">‹ Übersicht</a>
     <header class="hdr"><div class="l"><h1 class="big">Menü</h1><div class="subline">Tippe auf den Stift, um Einträge zu sortieren oder umzubenennen</div></div>
       <div class="hdr-act"><button class="round" type="button" id="mEdit" aria-label="Menü anpassen"></button></div></header>
     <div id="mBody" class="view"></div>
   </section>
 </div>
 
-<nav class="tabbar" aria-label="Navigation">
-  <a class="tab" href="#heute" data-v="heute"></a>
-  <a class="tab" href="#kalender" data-v="kalender"></a>
-  <button class="fab" id="fab" type="button" aria-label="Neu: sprechen oder schreiben"></button>
-  <a class="tab" href="#todo" data-v="todo"></a>
-  <a class="tab" href="#projekte" data-v="projekte"></a>
-</nav>
+
 <input type="file" id="icsFile" accept=".ics,text/calendar" hidden>
 <div id="sheetRoot"></div>
 <div id="toastRoot"></div>
@@ -1023,8 +1044,7 @@ body.edit-home .hs > :not(.edbar) { pointer-events: none; }
 
   /* ---------- Statische Icons ---------- */
   const TABS = { heute: ["home", "Heute"], kalender: ["cal", "Kalender"], todo: ["check", "To-dos"], projekte: ["grid", "Projekte"] };
-  document.querySelectorAll(".tab").forEach((t) => t.append(icon(TABS[t.dataset.v][0]), h("span", { text: TABS[t.dataset.v][1] })));
-  $("fab").append(icon("plus")); $("cPrev").append(icon("chevL")); $("cNext").append(icon("chevR"));
+  $("cPrev").append(icon("chevL")); $("cNext").append(icon("chevR"));
   document.querySelectorAll(".addrow button").forEach((b) => b.append(icon("plus")));
 
   /* ---------- Bausteine ---------- */
@@ -1131,7 +1151,6 @@ body.edit-home .hs > :not(.edbar) { pointer-events: none; }
     input.addEventListener("input", () => { if (!input.value.trim()) { tok.replaceChildren(); return; } tokensFor(parseQuick(input.value), tok); });
     form.addEventListener("submit", async (e) => { e.preventDefault(); const q = parseQuick(input.value); if (!q.title) return; input.value = ""; tok.replaceChildren(); buzz(); await saveQuick(q); });
   }
-  bindQuick($("hAdd"), $("hAddIn"), $("hTok"));
   bindQuick($("tAdd"), $("tAddIn"), $("tTok"));
 
   /* ---------- HEUTE ---------- */
@@ -1149,10 +1168,10 @@ body.edit-home .hs > :not(.edbar) { pointer-events: none; }
     const ovt = (tc, ic, val, lbl, fn) => h("button", { class: "ovt", type: "button", onclick: fn, style: `--tc:${tc}`, "aria-label": val + " " + lbl }, h("span", { class: "ovtop" }, h("span", { class: "ovi" }, icon(ic)), h("b", { text: val })), h("span", { class: "ovl", text: lbl }));
     const POS = "var(--ok)";
     $("hOv").replaceChildren(
-      ovt(evToday.length ? "var(--accent)" : POS, "cal", evToday.length, "Termine", () => { S.cal.sel = t; S.cal.mode = "liste"; location.hash = "kalender"; }),
-      ovt(tdToday ? "var(--accent)" : POS, "check", tdToday, "To-dos", () => { S.tf = "heute"; location.hash = "todo"; }),
-      ovt(over ? "var(--warn)" : POS, "flag", over, "Überfällig", () => { S.tf = "heute"; location.hash = "todo"; }),
-      onTrip ? ovt("var(--trip)", "plane", String(dd(tr.from, t) + 1), "Reisetag", () => { location.hash = "projekt-reise"; }) : ovt("var(--work)", "cal", String(kw(P(t))), "KW", () => { S.cal.mode = "monat"; location.hash = "kalender"; }));
+      ovt(evToday.length ? "var(--accent)" : POS, "cal", evToday.length, "Termine", () => { S.cal.sel = t; S.cal.mode = "liste"; goSec("agenda"); }),
+      ovt(tdToday ? "var(--accent)" : POS, "check", tdToday, "To-dos", () => { S.tf = "heute"; goSec("fokus"); }),
+      ovt(over ? "var(--warn)" : POS, "flag", over, "Überfällig", () => { S.tf = "heute"; goSec("fokus"); }),
+      onTrip ? ovt("var(--trip)", "plane", String(dd(tr.from, t) + 1), "Reisetag", () => { location.hash = "projekt-reise"; }) : ovt("var(--work)", "cal", String(kw(P(t))), "KW", () => { S.cal.mode = "monat"; goSec("agenda"); }));
 
     // Als Nächstes (schmal)
     const upcoming = S.events.filter((e) => e.date > t || (e.date === t && (!e.start || e.start >= ln.hm))).sort(sortEv);
@@ -1169,28 +1188,6 @@ body.edit-home .hs > :not(.edbar) { pointer-events: none; }
         icon("chevR"));
       nb.onclick = () => eventSheet(nx);
     }
-
-    // Agenda
-    const ag = $("hAgenda"); ag.replaceChildren();
-    const fil = (e) => S.area === "alle" || areaOf(e) === S.area;
-    for (let i = 0; i < 3; i++) {
-      const d = iso(add(P(t), i)); const evs = evOn(d).filter(fil); const st = stationOn(d), stPrev = stationOn(iso(add(P(d), -1)));
-      const arrival = st && stPrev && st.id !== stPrev.id;
-      if (i > 0 && !evs.length && !arrival) continue;
-      ag.append(h("div", { class: "dayhead" + (i === 0 ? " today" : "") }, i === 0 ? "Heute" : i === 1 ? "Morgen" : fmt(d, { weekday: "long" }), h("span", { class: "sub", text: fmt(d, { day: "numeric", month: "long" }) })));
-      if (arrival) ag.append(h("div", { class: "ev trip" }, h("div", { class: "tm" }, h("span", { text: "Reise" })), h("div", { class: "bar" }), h("div", {}, h("div", { class: "tt", text: "Ankunft in " + st.name }), h("div", { class: "ss", text: st.sub || "" }))));
-      if (!evs.length && !arrival) ag.append(h("div", { class: "free", text: "Keine Termine" }));
-      evs.forEach((e) => ag.append(evRow(e)));
-    }
-    const later = S.events.filter((e) => e.date > iso(add(P(t), 2)) && fil(e)).sort(sortEv).slice(0, 3);
-    if (later.length) { ag.append(h("div", { class: "dayhead" }, "Demnächst")); later.forEach((e) => ag.append(evRow(e, { day: true }))); }
-
-    // Fokus
-    const soon = open.filter((x) => !x.due || x.due <= iso(add(P(t), 3)));
-    const list = [...soon, ...open.filter((x) => !soon.includes(x) && x.prio === "hoch"), ...open.filter((x) => !soon.includes(x) && x.prio !== "hoch")].slice(0, 5);
-    $("hTodoCnt").textContent = open.length ? open.length + " offen" : "";
-    const td = $("hTodos"); td.replaceChildren(...list.map(todoRow));
-    if (!list.length) td.append(h("div", { class: "done-state" }, h("span", { class: "big-ck" }, icon("tick")), h("b", { text: "Alles erledigt" }), h("span", { class: "small", text: "Neue Aufgabe einfach unten eintippen." })));
 
     const card = $("hTripCard");
     card.parentElement.classList.toggle("nodata", !onTrip); if (onTrip) $("hTrip").replaceChildren(...tripWidget(tr, 3));
@@ -1226,13 +1223,13 @@ body.edit-home .hs > :not(.edbar) { pointer-events: none; }
 
   /* ---------- KALENDER ---------- */
   const calTodos = (d) => { const t = today(); return S.tasks.filter((x) => !x.done && (x.due === d || (d === t && (!x.due || x.due < t)))).sort(sortT); };
-  function dayBlock(d, keep) {
-    const out = []; const evs = evOn(d); const tks = calTodos(d);
+  function dayBlock(d, keep, lite) {
+    const out = []; const evs = evOn(d); const tks = lite ? [] : calTodos(d);
     evs.forEach((e) => out.push(evRow(e, { keep })));
     if (tks.length) out.push(h("div", { class: "subhead" }, icon("check"), "To-dos"), h("div", { class: "todos" }, tks.map(todoRow)));
     const meals = mealSlots().map((sl) => [sl, mealOf(d, sl.id)]).filter(([, m]) => m && m.what);
     if (meals.length) out.push(h("div", { class: "subhead" }, icon("food"), "Essen"), h("div", { class: "calmeals" }, meals.map(([sl, m]) => h("button", { type: "button", class: "calmeal" + (m.eaten ? " on" : ""), onclick: () => mealSheet(d, sl) }, h("span", { class: "faint", text: sl.time }), h("b", { text: sl.name }), h("span", { text: m.what })))));
-    const hbs = habitsSorted().filter((hb) => activeOn(hb, d) && d >= hStart(hb));
+    const hbs = lite ? [] : habitsSorted().filter((hb) => activeOn(hb, d) && d >= hStart(hb));
     if (hbs.length) out.push(h("div", { class: "subhead" }, icon("repeat"), "Gewohnheiten " + hbs.filter((hb) => hDone(hb.id, d)).length + "/" + hbs.length), h("div", { class: "hchips" }, hbs.map((hb) => habitChip(hb, d))));
     if (!evs.length && !tks.length && !meals.length && !hbs.length) out.push(h("div", { class: "free", text: "Frei" }));
     return out;
@@ -1274,10 +1271,10 @@ body.edit-home .hs > :not(.edbar) { pointer-events: none; }
     if (st) top.append(h("div", { class: "small", style: "color:var(--trip);font-weight:700;display:flex;gap:6px;align-items:center" }, icon("plane"), st.name + " · " + fmt(st.from, { day: "numeric", month: "short" }) + " – " + fmt(st.to, { day: "numeric", month: "short" }) + (st.status === "offen" ? " · noch offen" : "")));
     if (c.mode === "liste") {
       const ag = h("div", { class: "agenda" }); let shown = 0;
-      for (let i = 0; i < 60 && shown < 14; i++) {
-        const d = iso(add(sel, i)); const has = evOn(d).length || calTodos(d).length || mealSlots().some((sl) => (mealOf(d, sl.id) || {}).what);
+      for (let i = 0; i < 60 && shown < 8; i++) {
+        const d = iso(add(sel, i)); const has = evOn(d).length || mealSlots().some((sl) => (mealOf(d, sl.id) || {}).what);
         if (!has && i !== 0) continue; shown++;
-        ag.append(h("div", { class: "dayhead" + (d === t ? " today" : "") }, rel(d), h("span", { class: "sub", text: fmt(d, { day: "numeric", month: "long" }) })), ...dayBlock(d, d !== t));
+        ag.append(h("div", { class: "dayhead" + (d === t ? " today" : "") }, rel(d), h("span", { class: "sub", text: fmt(d, { day: "numeric", month: "long" }) })), ...dayBlock(d, d !== t, true));
       }
       body.append(h("div", { class: "card-h" }, h("h2", { text: "Agenda" }), addBtns(c.sel)), ag);
     } else {
@@ -1340,14 +1337,15 @@ body.edit-home .hs > :not(.edbar) { pointer-events: none; }
       }
       const rest = list.slice(1);
       const groups = [["over", "Überfällig", (x) => x.due && x.due < t], ["today", "Heute", (x) => x.due === t || !x.due], ["", "Morgen", (x) => x.due === iso(add(P(t), 1))], ["", "Diese Woche", (x) => x.due && x.due <= wEnd], ["", "Später", () => true]];
-      const used = new Set(); const sorted = rest.slice().sort(sortT);
-      for (const [k, l, fn] of groups) { const g = sorted.filter((x) => !used.has(x.id) && fn(x)); if (!g.length) continue; g.forEach((x) => used.add(x.id));
+      const used = new Set(); const sorted = rest.slice().sort(sortT); let budget = S.todoAll ? 1e9 : 6;
+      for (const [k, l, fn] of groups) { if (budget <= 0) break; let g = sorted.filter((x) => !used.has(x.id) && fn(x)); if (!g.length) continue; g = g.slice(0, budget); budget -= g.length; g.forEach((x) => used.add(x.id));
         g.sort((a, b) => ((a.order ?? 1e9) - (b.order ?? 1e9)) || sortT(a, b));
         const grp = h("div", { class: "tgroup" }, g.map((x) => todoRow(x, { grip: true })));
         box.append(h("div", { class: "group-h " + k }, h("span", { text: l }), h("span", { text: g.length })), grp);
         makeSortable(grp, ".trow", ".tgrip", (ids) => saveOrder(ids)); }
     }
-    box.parentElement.hidden = !box.children.length && !!nextBox.children.length;
+    const restN = S.tf === "erledigt" ? 0 : Math.max(0, list.length - 1 - box.querySelectorAll(".trow").length);
+    if (restN > 0 || S.todoAll) box.append(h("button", { class: "morebtn", type: "button", onclick: () => { S.todoAll = !S.todoAll; renderTodo(); } }, S.todoAll ? "Weniger anzeigen" : restN + " weitere anzeigen"));
     if (!box.children.length && !nextBox.children.length) { box.parentElement.hidden = false; box.append(h("div", { class: "done-state" }, h("span", { class: "big-ck" }, icon("tick")), h("b", { text: S.tf === "erledigt" ? "Noch nichts erledigt" : "Alles erledigt" }), h("span", { class: "small", text: "Neue Aufgabe oben eintippen." }))); }
   }
 
@@ -1356,14 +1354,14 @@ body.edit-home .hs > :not(.edbar) { pointer-events: none; }
     $("pIndex").hidden = !!detailId; $("pDetail").hidden = !detailId;
     if (!detailId) { $("pList").replaceChildren(...sortedProjects().map(projCard), h("button", { class: "pc add", type: "button", onclick: () => projectSheet() }, icon("plus"), "Projekt oder Artefakt")); return; }
     const p = proj(detailId); const d = $("pDetail");
-    if (!p) { d.replaceChildren(h("a", { class: "back", href: "#projekte" }, icon("chevL"), "Projekte"), h("div", { class: "empty", text: "Projekt nicht gefunden." })); return; }
+    if (!p) { d.replaceChildren(h("a", { class: "back", href: "#heute" }, icon("chevL"), "Übersicht"), h("div", { class: "empty", text: "Projekt nicht gefunden." })); return; }
     const url = safeUrl(p.url); const t = today();
     const all = S.tasks.filter((x) => x.projectId === p.id); const open = all.filter((x) => !x.done).sort(sortT);
     const evs = S.events.filter((e) => e.projectId === p.id && e.date >= t).sort(sortEv);
     const pend = S.sync.filter((s) => s.projectId === p.id && s.status === "offen");
     const tr = trip();
     d.replaceChildren(
-      h("a", { class: "back", href: "#projekte" }, icon("chevL"), "Projekte"),
+      h("a", { class: "back", href: "#heute" }, icon("chevL"), "Übersicht"),
       h("div", { class: "phero", style: `--pcol:${pcolor(p)}` },
         h("div", { class: "kd", text: (p.kind || "Projekt") + " · " + (p.status || "aktiv") }), h("h1", { text: p.name }),
         p.summary ? h("div", { class: "sum", text: p.summary }) : null,
@@ -1439,7 +1437,7 @@ body.edit-home .hs > :not(.edbar) { pointer-events: none; }
       h("button", { class: "edb", type: "button", "aria-label": "Nach unten", onclick: () => mv(1) }, icon("adown")),
       h("button", { class: "edb" + (l.hidden ? " off" : ""), type: "button", "aria-label": l.hidden ? "Einblenden" : "Ausblenden", onclick: () => { l.hidden = !l.hidden; saveLayout(key, L); } }, icon(l.hidden ? "eyeoff" : "eye")));
   }
-  const HOME_SECS = [["overview", "Überblick"], ["next", "Als Nächstes"], ["fokus", "Fokus"], ["essen", "Essen"], ["habits", "Gewohnheiten"], ["agenda", "Agenda"], ["reise", "Reise"], ["projekte", "Projekte"]];
+  const HOME_SECS = [["overview", "Überblick"], ["next", "Als Nächstes"], ["fokus", "To-dos"], ["agenda", "Kalender"], ["essen", "Essen"], ["habits", "Gewohnheiten"], ["reise", "Reise"], ["projekte", "Projekte"]];
   let editHome = false, editMenu = false;
   function applyHomeLayout() {
     const box = $("hSecs"); const L = layoutOf("home", HOME_SECS);
@@ -1468,6 +1466,7 @@ body.edit-home .hs > :not(.edbar) { pointer-events: none; }
     return h("button", { class: "hchip" + (on ? " on" : ""), type: "button", style: `--hc:${hcolor(hb)}`, disabled: !can, "aria-pressed": on ? "true" : "false", onclick: () => toggleHabit(hb, d) }, h("span", { class: "hck" }, on ? icon("tick") : null), h("span", { text: hb.name }));
   }
   function renderHabitWidget() {
+    return;
     const t = today(); const list = habitsSorted().filter((hb) => activeOn(hb, t)); const box = $("hHabits");
     const done = list.filter((hb) => hDone(hb.id, t)).length; $("hHabCnt").textContent = list.length ? done + "/" + list.length : "";
     if (!S.habits.length) { box.replaceChildren(h("button", { class: "emptybtn", type: "button", onclick: () => habitSheet() }, icon("plus"), "Erste Gewohnheit anlegen, z. B. „Sport“ oder „2 L Wasser“")); return; }
@@ -1475,10 +1474,10 @@ body.edit-home .hs > :not(.edbar) { pointer-events: none; }
   }
   function renderHabits() {
     const t = today(); const list = habitsSorted(); const act = list.filter((hb) => activeOn(hb, t)); const done = act.filter((hb) => hDone(hb.id, t)).length;
-    $("gSub").textContent = list.length ? done + " von " + act.length + " heute erledigt" : "Noch keine Gewohnheiten";
+    $("gSub").textContent = list.length ? done + "/" + act.length + " heute" : "";
     // Woche: 7 Tage x Gewohnheiten
     const ws = mon(P(t)); const wk = $("gWeek");
-    wk.replaceChildren(h("div", { class: "card-h" }, h("h2", { text: "Diese Woche" }), h("span", { class: "cnt", text: "KW " + kw(ws) })),
+    wk.replaceChildren(
       h("div", { class: "hwgrid", style: `--n:${7}` }, h("span"), ...WD.map((w, i) => h("span", { class: "hwd" + (iso(add(ws, i)) === t ? " today" : ""), text: w })),
         ...list.flatMap((hb) => [h("span", { class: "hwn", text: hb.name }), ...WD.map((_, i) => { const d = iso(add(ws, i)); const on = hDone(hb.id, d); const act2 = activeOn(hb, d);
           return h("button", { type: "button", class: "hwc" + (on ? " on" : "") + (!act2 ? " na" : "") + (d === t ? " today" : ""), style: `--hc:${hcolor(hb)}`, disabled: d > t || !act2, "aria-label": hb.name + " " + fmt(d, { weekday: "long" }) + (on ? " erledigt" : ""), onclick: () => toggleHabit(hb, d) }, on ? icon("tick") : null); })])));
@@ -1561,7 +1560,7 @@ body.edit-home .hs > :not(.edbar) { pointer-events: none; }
     const pend = S.sync.filter((s) => s.status === "offen"); const prof = meta("profile") || {};
     const t = today(); const act = S.habits.filter((hb) => activeOn(hb, t));
     return [
-      { id: "habits", ic: "repeat", c: "var(--c-green)", title: "Gewohnheiten", sub: act.length ? act.filter((hb) => hDone(hb.id, t)).length + " von " + act.length + " heute" : "Habit-Tracker", fn: () => { location.hash = "gewohnheiten"; } },
+      { id: "habits", ic: "repeat", c: "var(--c-green)", title: "Gewohnheiten", sub: act.length ? act.filter((hb) => hDone(hb.id, t)).length + " von " + act.length + " heute" : "Habit-Tracker", fn: () => { goSec("habits"); } },
       { id: "essen", ic: "food", c: "var(--accent)", title: "Essensplan", sub: mealSlots().map((s) => s.time).join(" · "), fn: () => { location.hash = "essen"; } },
       { id: "sync", ic: "sync", c: "var(--trip)", title: "Sync mit Artefakten", sub: pend.length ? pend.length + " Änderungen warten" : "Alles übertragen", fn: syncSheet, cnt: pend.length || null },
       { id: "import", ic: "down", c: "var(--today)", title: "Apple Kalender importieren", sub: ".ics aus Apple Kalender einlesen", fn: () => $("icsFile").click() },
@@ -1674,7 +1673,7 @@ body.edit-home .hs > :not(.edbar) { pointer-events: none; }
     sheet(p.id ? "Projekt bearbeiten" : "Projekt oder Artefakt", [name,
       h("div", { class: "fgroup" }, frow("link", "Artefakt-Link", url), frow("tag", "Art", kind), frow("check", "Status", status), frow("grid", "Farbe", color)),
       h("div", { class: "fgroup" }, h("div", { class: "frow" }, sum), h("div", { class: "frow" }, next))], [
-      ...(p.id ? [{ label: "Löschen", danger: true, run: async () => { await store.remove("projects", p.id); location.hash = "projekte"; } }] : []),
+      ...(p.id ? [{ label: "Löschen", danger: true, run: async () => { await store.remove("projects", p.id); location.hash = "heute"; } }] : []),
       { label: "Fertig", pri: true, run: async () => {
         const u = val(url); const data = { name: val(name), url: safeUrl(u), kind: kind.value, status: status.value, color: color.value || null, summary: val(sum) || null, next: val(next) || null };
         if (!data.name) { name.focus(); return false; } if (u && !data.url) { toast("Link muss mit https:// beginnen"); return false; }
@@ -1726,7 +1725,20 @@ body.edit-home .hs > :not(.edbar) { pointer-events: none; }
     send.onclick = () => runCommand(ta, ans, send, close, tok);
     ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send.click(); } });
   }
-  $("fab").onclick = () => { buzz(); openCompose(); };
+  /* zentrale Eingabezeile */
+  (() => {
+    const inp = $("cmdIn"), tok = $("cmdTok"), ans = $("cmdAns"), send = $("cmdSend"), mic = $("cmdMic");
+    send.append(icon("send")); mic.append(icon("mic")); $("cmd").querySelector(".cspark").append(icon("plus"));
+    inp.addEventListener("input", () => { if (inp.value.trim()) tokensFor(parseQuick(inp.value), tok); else tok.replaceChildren(); });
+    $("cmd").addEventListener("submit", (e) => { e.preventDefault(); runCommand(inp, ans, send, () => { ans.hidden = true; }, tok); });
+    let base = "", wired = false;
+    const wire = () => { if (wired || !dict) return; wired = true; mic.hidden = false;
+      dict.onPartial(({ text }) => { inp.value = (base + " " + text).trim(); });
+      dict.onFinal(({ text }) => { base = (base + " " + text).trim(); inp.value = base; inp.dispatchEvent(new Event("input")); });
+      dict.onState(({ state }) => mic.classList.toggle("live", state === "listening" || state === "starting")); };
+    mic.onclick = () => { buzz(); if (dict.active()) { dict.stop().catch(() => {}); return; } base = inp.value.trim(); dict.start({ language: "de-DE" }).catch((e) => { if (e && e.code === "not_granted") mic.hidden = true; }); };
+    const iv = setInterval(() => { if (dict) { wire(); clearInterval(iv); } }, 500); setTimeout(() => clearInterval(iv), 15000);
+  })();
   $("sideNew").onclick = () => openCompose();
   $("hEdit").onclick = () => { editHome = !editHome; buzz(); renderHome(); };
   $("mEdit").onclick = () => { editMenu = !editMenu; buzz(); renderMenu(); };
@@ -1833,17 +1845,19 @@ ${text}`;
 
   /* ---------- Router & Scroll ---------- */
   let curView = "heute", curDetail = null;
-  const VIEWS = ["heute", "kalender", "todo", "projekte", "menu", "gewohnheiten", "essen"];
-  const TITLES = { heute: "Heute", kalender: "Kalender", todo: "To-dos", projekte: "Projekte", menu: "Menü", gewohnheiten: "Gewohnheiten", essen: "Essen" };
+  const VIEWS = ["heute", "projekte", "menu", "essen"]; const ALIAS = { kalender: "agenda", todo: "fokus", gewohnheiten: "habits", projekte: "projekte" };
+  const TITLES = { heute: "Übersicht", kalender: "Kalender", todo: "To-dos", projekte: "Projekte", menu: "Menü", gewohnheiten: "Gewohnheiten", essen: "Essen" };
   function route() {
     const hsh = location.hash.slice(1); const prev = curView + (curDetail || "");
-    if (hsh.startsWith("projekt-")) { curView = "projekte"; curDetail = hsh.slice(8); } else { curView = VIEWS.includes(hsh) ? hsh : "heute"; curDetail = null; }
+    let jump = null;
+    if (hsh.startsWith("projekt-")) { curView = "projekte"; curDetail = hsh.slice(8); } else if (ALIAS[hsh]) { curView = "heute"; curDetail = null; jump = ALIAS[hsh]; } else { curView = VIEWS.includes(hsh) ? hsh : "heute"; curDetail = null; }
     VIEWS.forEach((v) => { const el = $("v-" + v); el.hidden = v !== curView; if (v === curView && prev !== curView + (curDetail || "")) { el.classList.remove("enter"); void el.offsetWidth; el.classList.add("enter"); } });
     document.querySelectorAll(".tab").forEach((t) => { if (t.dataset.v === curView) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current"); });
     if (curView !== "heute" && !/^menu/.test(prev)) editHome = false; if (curView !== "menu") editMenu = false;
-    renderAll(); window.scrollTo(0, 0); onScroll();
+    renderAll(); window.scrollTo(0, 0); onScroll(); if (jump) goSec(jump);
   }
   window.addEventListener("hashchange", route);
+  function goSec(id) { if (curView !== "heute") { location.hash = "heute"; } renderAll(); setTimeout(() => { const el = document.querySelector(`#hSecs > [data-sec="${id}"]`); if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1200); } }, 80); }
   function onScroll() { const tb = $("topbar"); tb.classList.toggle("on", window.scrollY > 70); tb.textContent = curDetail && proj(curDetail) ? proj(curDetail).name : TITLES[curView]; }
   window.addEventListener("scroll", onScroll, { passive: true });
   document.querySelectorAll("#hArea button").forEach((b) => b.onclick = () => { S.area = b.dataset.a; document.querySelectorAll("#hArea button").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false")); renderHome(); });
@@ -1858,9 +1872,9 @@ ${text}`;
   let raf = 0;
   function renderAll() { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => {
     if (!S.loaded || S.dragging) return; TZ = whereNow().tz;
-    if (curView === "heute") renderHome(); else if (curView === "kalender") renderCal(); else if (curView === "todo") renderTodo(); else if (curView === "projekte") renderProjects(curDetail); else if (curView === "gewohnheiten") renderHabits(); else if (curView === "essen") renderEssen(); else renderMenu();
+    if (curView === "heute") { renderHome(); renderTodo(); renderCal(); renderHabits(); } else if (curView === "projekte") renderProjects(curDetail); else if (curView === "essen") renderEssen(); else renderMenu();
     renderSide();
-    const n = S.tasks.filter((x) => !x.done && x.due && x.due <= today()).length; const tt = document.querySelector('.tab[data-v="todo"]'); const old = tt.querySelector(".badge-n"); if (old) old.remove(); if (n) tt.append(h("span", { class: "badge-n", text: n }));
+
   }); }
   setInterval(() => { if (curView === "heute" && !$("sheetRoot").children.length) renderHome(); }, 60000);
 
