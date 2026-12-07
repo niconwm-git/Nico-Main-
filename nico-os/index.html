@@ -888,6 +888,69 @@ body.edit-home .hs > :not(.edbar) { pointer-events: none; }
 .idea { text-align: left; padding: 9px 12px; border-radius: 12px; background: color-mix(in srgb, var(--trip) 9%, var(--card2)); border: 1px solid color-mix(in srgb, var(--trip) 25%, var(--line)); display: flex; flex-direction: column; gap: 2px; }
 .idea b { font-size: 13.5px; font-weight: 600; }
 .idea span { font-size: 12px; color: var(--ink2); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ===== Clean & cool ===== */
+body { background: radial-gradient(1000px 500px at 0% -10%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 65%), var(--bg); }
+.app { padding-block: 18px 56px !important; }
+.view { gap: 14px; }
+.hsecs { gap: 14px; }
+/* Kopf */
+.datehd { display: flex; align-items: center; gap: 14px; }
+.dnum { font-family: var(--f-display); font-size: 54px; font-weight: 800; line-height: .9; letter-spacing: -.05em; color: var(--accent); min-width: 1ch; }
+.dtx { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.hello { font-size: 12px; font-weight: 600; color: var(--ink3); letter-spacing: .02em; }
+.dday { font-family: var(--f-display); font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+.subline { margin-top: 3px; }
+.subline svg.i { color: var(--ink3); }
+.hdr-act .round { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+.hdr-act .round.ink { background: var(--accent); box-shadow: none; }
+/* Eingabe */
+.cmdbar { border-radius: 999px; padding: 5px 5px 5px 6px; background: var(--card); border: 1px solid var(--line); box-shadow: none; }
+.cmdbar:focus-within { border-color: color-mix(in srgb, var(--accent) 70%, transparent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent); }
+.cspark { border-radius: 50%; width: 36px; height: 36px; background: transparent; color: var(--ink3); }
+.cmic, .csend { border-radius: 50%; width: 40px; height: 40px; }
+.cmic { background: transparent; color: var(--ink2); }
+.cmdbar input { font-size: 15px; }
+/* Karten: flach, ohne Rahmen */
+.card { background: var(--card); border: 0 !important; border-radius: 22px; padding: 18px; gap: 12px; box-shadow: none; }
+.card-h { min-height: 22px; }
+.card-h h2 { font-family: var(--f-body); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink3); }
+.card-h h2::before { display: none !important; }
+.card-h .cnt { font-size: 12px; color: var(--ink3); font-weight: 500; }
+.link { font-size: 12.5px; font-weight: 600; }
+.sec { font-family: var(--f-body); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink3); padding: 8px 4px 0; }
+.daycard { background: var(--card); }
+.daysum { font-size: 16px; line-height: 1.55; color: var(--ink2); max-width: 70ch; }
+.daysum b { color: var(--ink); }
+/* Überblick ruhiger */
+.ovt { border: 0; background: var(--card); box-shadow: inset 0 1px 0 rgba(255,255,255,.04); padding: 10px 12px 9px; border-radius: 18px; }
+.ovt::after { display: none; }
+.ovt .ovi { background: color-mix(in srgb, var(--tc) 16%, transparent); box-shadow: none; }
+.ovt b { text-shadow: 0 0 18px color-mix(in srgb, var(--tc) 45%, transparent); }
+.ovt::before { content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 2px; border-radius: 2px; background: var(--tc); opacity: .55; box-shadow: 0 0 12px var(--tc); }
+/* Listen */
+.trow + .trow { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--line) 55%, transparent); }
+.tgrip { opacity: 0; transition: opacity .15s; }
+.trow:hover .tgrip, .trow:focus-within .tgrip { opacity: .7; }
+@media (hover: none) { .tgrip { opacity: .3; } }
+.todo .tt { font-size: 14.5px; }
+.focus { background: var(--card2); box-shadow: none; border-radius: 18px; }
+.addrow { background: var(--card2); border-radius: 999px; padding: 3px 3px 3px 14px; }
+.addrow button { border-radius: 50%; }
+.fbtn { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+.fbtn[aria-pressed="true"] { box-shadow: none; }
+.minibtn { background: transparent; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent); }
+/* Zeitleiste */
+.tlrow::before { background: color-mix(in srgb, var(--line) 70%, transparent); }
+.tldot { background: var(--card); }
+.tlpart { color: color-mix(in srgb, var(--ink3) 80%, transparent); }
+.idea { background: var(--card2); border: 0; }
+.mealalert { border: 0; }
+.pc { border: 0; background: var(--card); }
+.pc-f { border-top-color: color-mix(in srgb, var(--line) 60%, transparent); }
+.subhead { color: var(--ink3); }
+#dayDate { display: none; }
+@media (max-width: 600px) { .dnum { font-size: 46px; } .dday { font-size: 19px; } .card { padding: 16px; border-radius: 20px; } }
 </style>
 
 <div class="topbar" id="topbar" aria-hidden="true"></div>
@@ -903,7 +966,7 @@ body.edit-home .hs > :not(.edbar) { pointer-events: none; }
 
   <section class="view" id="v-heute" aria-label="Heute">
     <header class="hdr">
-      <div class="l"><h1 class="big" id="hHello">Hallo, Nico</h1><div class="subline" id="hSub">&nbsp;</div></div>
+      <div class="l datehd"><span class="dnum" id="hDnum"></span><span class="dtx"><span class="hello" id="hHello">Hallo, Nico</span><h1 class="dday" id="hWday">&nbsp;</h1><div class="subline" id="hSub">&nbsp;</div></span></div>
       <div class="hdr-act"><button class="round" type="button" id="hEdit" aria-label="Startseite anpassen"></button><button class="round" type="button" data-search aria-label="Suchen"></button><a class="round ink" href="#menu" aria-label="Menü">N</a></div>
     </header>
     <form class="cmdbar" id="cmd"><span class="cspark" aria-hidden="true"></span><input id="cmdIn" placeholder="Was steht an? Termin, Aufgabe, Essen, Gewohnheit …" autocomplete="off" aria-label="Was steht an?"><button type="button" class="cmic" id="cmdMic" aria-label="Sprechen" hidden></button><button type="submit" class="csend" id="cmdSend" aria-label="Ausführen"></button></form>
@@ -1214,9 +1277,10 @@ body.edit-home .hs > :not(.edbar) { pointer-events: none; }
   function renderHome() {
     const w = whereNow(); TZ = w.tz; const ln = localNow(TZ); const t = ln.date, hr = ln.h;
     $("hHello").textContent = (hr < 5 ? "Gute Nacht" : hr < 11 ? "Guten Morgen" : hr < 18 ? "Hallo" : "Guten Abend") + ", Nico";
+    $("hDnum").textContent = P(t).getDate(); $("hWday").textContent = fmt(t, { weekday: "long" }); $("hHello").textContent = fmt(t, { month: "long" }) + " · " + $("hHello").textContent;
     const nowT = meta("now"); const fresh = nowT && nowT.at && (Date.now() - new Date(nowT.at)) < 12 * 36e5 && nowT.place === w.place;
     const sep = () => h("span", { class: "sep", text: "·" });
-    $("hSub").replaceChildren(h("span", { text: fmt(t, { weekday: "short", day: "numeric", month: "short" }) }), sep(), w.st ? icon("plane") : null, h("b", { text: w.place }), h("span", { text: ln.hm }), (fresh || w.clim) ? sep() : null, fresh ? h("span", { text: nowT.temp }) : w.clim ? h("span", { title: "typische Tageshöchstwerte", text: w.clim }) : null);
+    $("hSub").replaceChildren(w.st ? icon("plane") : icon("pin"), h("b", { text: w.place }), h("span", { text: ln.hm }), (fresh || w.clim) ? sep() : null, fresh ? h("span", { text: nowT.temp }) : w.clim ? h("span", { title: "typische Tageshöchstwerte", text: w.clim }) : null);
 
     // Überblick
     const open = S.tasks.filter((x) => !x.done).sort(sortT);
