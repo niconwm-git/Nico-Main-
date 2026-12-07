@@ -884,6 +884,10 @@ body.edit-home .hs > :not(.edbar) { pointer-events: none; }
 .rrow select:first-of-type { grid-column: 1 / span 1; }
 .rrow .edb { justify-self: end; }
 @media (max-width: 480px) { .rrow { grid-template-columns: 1fr 1fr; } .rrow .rtitle { grid-column: 1 / -1; } }
+.ideas { display: flex; flex-direction: column; gap: 6px; }
+.idea { text-align: left; padding: 9px 12px; border-radius: 12px; background: color-mix(in srgb, var(--trip) 9%, var(--card2)); border: 1px solid color-mix(in srgb, var(--trip) 25%, var(--line)); display: flex; flex-direction: column; gap: 2px; }
+.idea b { font-size: 13.5px; font-weight: 600; }
+.idea span { font-size: 12px; color: var(--ink2); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
 </style>
 
 <div class="topbar" id="topbar" aria-hidden="true"></div>
@@ -1557,7 +1561,14 @@ body.edit-home .hs > :not(.edbar) { pointer-events: none; }
       tk.length ? h("div", { class: "todos" }, tk.map(todoRow)) : h("div", { class: "free", style: "padding-left:0", text: "Nichts offen für heute." }),
       h("div", { class: "subhead" }, icon("repeat"), "Gewohnheiten"),
       S.habits.length ? h("div", { class: "hchips" }, habitsSorted().filter((hb) => activeOn(hb, t)).map((hb) => habitChip(hb, t))) : h("button", { class: "emptybtn", type: "button", onclick: () => habitSheet() }, icon("plus"), "Erste Gewohnheit anlegen"),
+      (() => { const cs = w.st; const ideas = cs && Array.isArray(cs.musts) ? cs.musts.filter((m) => !m.done && !S.tasks.some((x) => x.title === m.t)).slice(0, 4) : []; if (!ideas.length) return null;
+        return [h("div", { class: "subhead" }, icon("plane"), "Ideen auf " + cs.name), h("div", { class: "ideas" }, ideas.map((m) => h("button", { class: "idea", type: "button", onclick: () => ideaSheet(m, cs) }, h("b", { text: m.t }), m.info ? h("span", { text: m.info }) : null)))]; })(),
       h("button", { class: "morebtn", type: "button", onclick: () => { const i = $("cmdIn"); i.value = "Heute "; i.focus(); window.scrollTo({ top: 0, behavior: "smooth" }); } }, "+ Zum Tag hinzufügen"));
+  }
+  function ideaSheet(m, st) {
+    sheet(m.t, [h("div", { class: "small muted", text: st.name + (st.stay ? " · " + st.stay : "") }), m.info ? h("div", { style: "font-size:15px;line-height:1.5", text: m.info }) : null],
+      [{ label: "Morgen", run: async () => { await store.add("tasks", { title: m.t, due: iso(add(P(today()), 1)), prio: "mittel", area: "privat", projectId: "reise", notes: m.info || null, done: false, createdAt: nowIso() }); toast("Für morgen eingeplant"); } },
+       { label: "Heute einplanen", pri: true, run: async () => { await store.add("tasks", { title: m.t, due: today(), prio: "mittel", area: "privat", projectId: "reise", notes: m.info || null, done: false, createdAt: nowIso() }); toast("Für heute eingeplant"); } }], { noFocus: true });
   }
   function routineSheet() {
     let items = routine().map((x) => ({ ...x })); const list = h("div", { class: "rlist" });
