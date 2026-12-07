@@ -1032,6 +1032,49 @@ body::before { background: transparent; }
 .mealalert.over { box-shadow: 0 0 0 1px color-mix(in srgb, var(--warn) 50%, transparent), 0 0 30px -10px var(--warn); }
 @media (max-width: 600px) { .dnum { font-size: 52px; } .dday { font-size: 21px; } .floor { height: 40vh; } }
 @media (prefers-reduced-motion: reduce) { .orb, .stars, .floor, .ovt, .dnum, .cmdbar::before, .hs { animation: none !important; } }
+
+/* ===================== MONO / ZEITLOS ===================== */
+:root { --neon: #ff8a3d; --neon2: #ff8a3d; --neon3: #ffffff; --neon4: #ffffff; --trip: #c9ccd2; --c-teal: #c9ccd2; --c-pink: #9aa0a8; --c-violet: #b6bac2; --c-blue: #8e949c; --c-green: #a7acb4; --c-amber: #ff8a3d; --work: #d7dade; --life: #ff8a3d; }
+.space { background: radial-gradient(120% 80% at 50% -20%, #17181c 0%, #08090b 55%, #030304 100%); }
+.o1 { background: radial-gradient(circle, rgba(255,255,255,.10), transparent 62%); }
+.o2 { background: radial-gradient(circle, rgba(255,255,255,.06), transparent 62%); }
+.o3 { background: radial-gradient(circle, rgba(255,138,61,.08), transparent 62%); }
+.orb { mix-blend-mode: normal; opacity: 1; filter: blur(80px); }
+.stars { opacity: .25; }
+.floor { background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); }
+.card::after, .pc::after, .cmdbar::after, .focus::after { background: linear-gradient(135deg, rgba(255,255,255,.28), rgba(255,255,255,.03) 40%, rgba(255,255,255,.0) 65%, rgba(255,255,255,.12)); }
+.card, .ovt, .pc, .cmdbar, .focus, .sheet, .mgroup, .stat, .phero { background: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.01) 55%), rgba(16,17,20,.55) !important; }
+@media (hover: hover) { .card:hover, .pc:hover { box-shadow: 0 40px 80px -30px rgba(0,0,0,.95), 0 0 0 1px rgba(255,255,255,.12), inset 0 1px 0 rgba(255,255,255,.16) !important; } }
+.dnum { background: linear-gradient(160deg, #ffffff 0%, #c8ccd2 45%, #6f757e 75%, #e9ebee 100%); background-size: 100% 200%; -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 6px 18px rgba(0,0,0,.8)) drop-shadow(0 0 1px rgba(255,255,255,.4)); animation: none; }
+.hdr-act .round.ink { background: #f2f3f5; color: #0b0c0e; box-shadow: 0 8px 20px -8px rgba(0,0,0,.9); }
+.cmdbar::before { background: conic-gradient(from var(--ang, 0deg), rgba(255,255,255,.0), rgba(255,255,255,.55), rgba(255,255,255,.0) 30%, rgba(255,255,255,.0) 60%, rgba(255,138,61,.6), rgba(255,255,255,.0) 85%); opacity: .8; }
+.cmdbar:focus-within::before { filter: drop-shadow(0 0 6px rgba(255,255,255,.4)); }
+.csend, .fbtn[aria-pressed="true"], .seg button[aria-pressed="true"], .focus .row .go, .addrow button, .btn.pri, .send, .mgo, .wd.today .d, .mcell.today .d, .wd.today.sel .d { background: var(--accent) !important; color: #120800 !important; box-shadow: 0 6px 18px -8px rgba(255,138,61,.7) !important; }
+.seg button[aria-pressed="true"], .fbtn[aria-pressed="true"] { background: #f2f3f5 !important; color: #0b0c0e !important; box-shadow: none !important; }
+.daysum b { background: none; color: #fff; -webkit-background-clip: border-box; background-clip: border-box; }
+.tlnow i { background: linear-gradient(90deg, var(--accent), rgba(255,138,61,.0)); box-shadow: 0 0 10px rgba(255,138,61,.6); }
+.tlnow i::before { box-shadow: 0 0 10px var(--accent); }
+.tlrow::before { background: rgba(255,255,255,.1); opacity: 1; }
+.ovt { box-shadow: 0 24px 40px -24px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.07), inset 0 1px 0 rgba(255,255,255,.12) !important; }
+.ovt b { color: #fff !important; text-shadow: 0 0 18px rgba(255,255,255,.18); }
+.ovt .ovi { background: rgba(255,255,255,.06); color: var(--tc); box-shadow: none; }
+.ovt::before { left: 22%; right: 22%; height: 2px; opacity: .8; box-shadow: 0 0 10px var(--tc); }
+.ck.hi { border-color: var(--accent); box-shadow: none; }
+.prog i { background: #e6e8eb !important; box-shadow: none; }
+.spill { background: rgba(255,255,255,.06) !important; color: var(--ink2) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1) !important; }
+.pc .ss, .phero .kd { color: var(--ink3) !important; }
+.pdot, .tag .dot, .fbtn .dot { background: #9aa0a8 !important; }
+.idea, .chip.trip svg.i, .tlchip.trip svg.i { color: inherit; }
+.track i.cur { background: #fff; } .track i.past { background: rgba(255,255,255,.3); }
+.stop.cur .pt { background: #fff; border-color: #fff; box-shadow: 0 0 0 5px rgba(255,255,255,.12); }
+.badge { background: rgba(255,255,255,.08); color: var(--ink2); }
+.badge.open { background: rgba(255,138,61,.14); color: var(--accent); }
+.hchip.on, .hbig.on, .hwc.on { --hc: #e6e8eb; }
+.heat i.on { background: #e6e8eb; box-shadow: none; }
+.mi.trip, .mi.work, .mi { background: rgba(255,255,255,.08) !important; }
+.dots i, .dots i.w, .dots i.t { background: #bfc3c9; } .dots i.k { background: #6b7078; }
+.ev .bar, .ev.work .bar, .ev.trip .bar { background: rgba(255,255,255,.35); } .ev.life .bar { background: var(--accent); }
+.blk2, .blk2.work, .adb, .adb.work { background: rgba(255,255,255,.07); border-left-color: rgba(255,255,255,.5); }
 </style>
 
 <div class="space" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="stars"></i><i class="floor"></i></div>
