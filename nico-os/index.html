@@ -1075,6 +1075,96 @@ body::before { background: transparent; }
 .dots i, .dots i.w, .dots i.t { background: #bfc3c9; } .dots i.k { background: #6b7078; }
 .ev .bar, .ev.work .bar, .ev.trip .bar { background: rgba(255,255,255,.35); } .ev.life .bar { background: var(--accent); }
 .blk2, .blk2.work, .adb, .adb.work { background: rgba(255,255,255,.07); border-left-color: rgba(255,255,255,.5); }
+
+/* ===== Apps-Leiste ===== */
+.apps { display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+.apps::-webkit-scrollbar { display: none; }
+.appsl { font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink3); padding: 0 6px 0 2px; flex: none; }
+.appc { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px 5px 5px; border-radius: 12px; background: rgba(255,255,255,.045); box-shadow: 0 0 0 1px rgba(255,255,255,.08), inset 0 1px 0 rgba(255,255,255,.06); font-size: 12.5px; font-weight: 600; color: var(--ink); transition: background .2s, transform .2s; }
+.appc:hover { background: rgba(255,255,255,.09); transform: translateY(-1px); }
+.appc svg.i { width: 12px; height: 12px; color: var(--ink3); }
+.appi { width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; background: linear-gradient(160deg, #3a3d44, #17181c); box-shadow: inset 0 1px 0 rgba(255,255,255,.18); font-family: var(--f-display); font-size: 10.5px; font-weight: 800; color: #fff; }
+.appc.add { padding: 5px; }
+.appc.add svg.i { width: 16px; height: 16px; }
+/* ===== Wochenansicht ===== */
+.wkv { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.wkh, .wka { display: grid; grid-template-columns: 40px repeat(7, minmax(0, 1fr)); gap: 2px; }
+.wkd { display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 10px; }
+.wkd span { font-size: 10px; font-weight: 700; color: var(--ink3); text-transform: uppercase; }
+.wkd b { font-family: var(--f-display); font-size: 15px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; }
+.wkd.today b { background: var(--accent); color: #120800; }
+.wkd.sel:not(.today) b { background: rgba(255,255,255,.12); }
+.wka { border-bottom: 1px solid rgba(255,255,255,.07); padding-bottom: 4px; }
+.wkl { font-size: 9.5px; color: var(--ink3); align-self: center; text-align: right; padding-right: 4px; }
+.wkac { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.wkst { font-size: 9.5px; font-weight: 700; color: var(--ink2); background: rgba(255,255,255,.07); border-radius: 4px; padding: 1px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wkst.open { color: var(--accent); background: rgba(255,138,61,.12); }
+.wkchip { font-size: 10.5px; text-align: left; padding: 1px 4px; border-radius: 4px; background: rgba(255,255,255,.09); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wkchip.task { color: var(--ink3); background: transparent; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+.wkb { overflow-y: auto; max-height: 56vh; position: relative; scrollbar-width: thin; }
+.wkg { display: grid; grid-template-columns: 40px repeat(7, minmax(0, 1fr)); gap: 2px; position: relative; }
+.wkhours { position: relative; }
+.wkhours span { position: absolute; right: 6px; font-size: 10px; color: var(--ink3); transform: translateY(-6px); }
+.wkcol { position: relative; background: repeating-linear-gradient(to bottom, rgba(255,255,255,.05) 0 1px, transparent 1px 34px); border-radius: 6px; }
+.wkcol.today { background-color: rgba(255,138,61,.04); }
+.wkev { position: absolute; left: 2px; right: 2px; border-radius: 6px; padding: 2px 5px; text-align: left; overflow: hidden; background: rgba(255,255,255,.1); box-shadow: inset 2px 0 0 rgba(255,255,255,.6); font-size: 10.5px; line-height: 1.25; }
+.wkev.work { box-shadow: inset 2px 0 0 #d7dade; }
+.wkev.meal { background: rgba(255,138,61,.12); box-shadow: inset 2px 0 0 var(--accent); }
+.wkev b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wkev span { color: var(--ink3); font-size: 9.5px; }
+.wkcol .nowline { left: 0; }
+
+/* ===== Desktop: alles auf einen Blick (Bento, ohne Scrollen) ===== */
+@media (min-width: 1200px) and (min-height: 680px) {
+  body.fit { overflow: hidden; }
+  body.fit .app { height: 100vh; display: flex; flex-direction: column; padding-block: 14px 14px !important; max-width: 1680px !important; }
+  body.fit #v-heute { flex: 1; min-height: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr); gap: 10px 14px; align-items: center; }
+  body.fit #v-heute > .hdr { grid-column: 1; grid-row: 1; padding: 0; }
+  body.fit #v-heute > .cmdbar { grid-column: 2; grid-row: 1; }
+  body.fit #v-heute > .tokens, body.fit #v-heute > .answer { display: none; }
+  body.fit #v-heute > .hdr .hdr-act { position: fixed; top: 22px; right: 28px; }
+  body.fit #v-heute > .cmdbar { margin-right: 120px; }
+  body.fit #hSecs { grid-column: 1 / -1; grid-row: 2; align-self: start; height: var(--fitH, 700px); min-height: 0; overflow: hidden; display: grid; gap: 10px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr) minmax(0, .9fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1.45fr) minmax(0, 1fr);
+    grid-template-areas: "ov ov apps apps" "tag cal cal todo" "tag essen habits reise"; align-items: stretch; }
+  body.fit .hs { min-height: 0; animation: none; }
+  body.fit .hs[data-sec="overview"] { grid-area: ov; } body.fit .hs[data-sec="apps"] { grid-area: apps; justify-content: center; }
+  body.fit .hs[data-sec="tag"] { grid-area: tag; } body.fit .hs[data-sec="agenda"] { grid-area: cal; } body.fit .hs[data-sec="fokus"] { grid-area: todo; }
+  body.fit .hs[data-sec="essen"] { grid-area: essen; } body.fit .hs[data-sec="habits"] { grid-area: habits; } body.fit .hs[data-sec="reise"] { grid-area: reise; }
+  body.fit .hs[data-sec="next"], body.fit .hs[data-sec="projekte"] { display: none !important; }
+  body.fit .hs.nodata, body.fit .hs.off { display: flex !important; }
+  body.fit .hs.off { display: none !important; }
+  body.fit .hs > .card { height: 100%; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.15) transparent; padding: 13px 14px; gap: 8px; }
+  body.fit .hs > .card::-webkit-scrollbar { width: 6px; } body.fit .hs > .card::-webkit-scrollbar-thumb { background: rgba(255,255,255,.12); border-radius: 3px; }
+  body.fit .card { transform: none !important; }
+  body.fit #cYear { display: none; }
+  body.fit .hs > .card > * { flex-shrink: 0; }
+  body.fit .hs[data-sec="agenda"] > .card > #cBody { flex-shrink: 1; }
+  body.fit .card-h { flex-wrap: nowrap; }
+  body.fit .daycard .card-h { flex-wrap: wrap; }
+  body.fit .ov { gap: 8px; } body.fit .ovt { animation: none; flex-direction: row; align-items: center; gap: 10px; padding: 8px 12px; }
+  body.fit .ovt .ovtop { width: auto; } body.fit .ovt b { font-size: 20px !important; }
+  body.fit .dnum { font-size: 48px; } body.fit .dday { font-size: 20px; }
+  body.fit .daycard .daygrid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  body.fit .daycard .dayside > .subhead:first-child, body.fit .daycard .dayside > .subhead:first-child + * { display: none; }
+  body.fit .daysum { font-size: 13.5px; }
+  body.fit .tlrow { padding: 3px 0; } body.fit .tlpart { padding: 8px 0 2px 58px; }
+  body.fit .tlbody b { font-size: 13.5px; }
+  body.fit #cBody { flex: 1; min-height: 0; }
+  body.fit .hs[data-sec="agenda"] > .card { display: flex; flex-direction: column; overflow: hidden; }
+  body.fit .wkb { max-height: none; flex: 1; min-height: 0; }
+  body.fit .wkv { min-height: 0; }
+  body.fit .mcell { min-height: 0; }
+  body.fit .mgrid { grid-auto-rows: minmax(0, 1fr); }
+  body.fit .todo .tt { font-size: 13.5px; }
+  body.fit .focus { padding: 10px 12px; } body.fit .focus .tt { font-size: 14.5px; }
+  body.fit .hwgrid { gap: 3px; } body.fit .hwc { max-height: 26px; max-width: 26px; border-radius: 7px; }
+  body.fit .stop { padding: 3px 0; }
+  body.fit .floor { display: none; }
+}
+.hs[data-sec="apps"] { overflow: hidden; }
+.apps { max-width: 100%; min-width: 0; }
+#hSecs, .view { min-width: 0; }
 </style>
 
 <div class="space" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="stars"></i><i class="floor"></i></div>
@@ -1100,6 +1190,7 @@ body::before { background: transparent; }
     <div class="edhint" id="hEditHint" hidden>Bereiche am Griff ziehen oder mit den Pfeilen verschieben. Namen antippen zum Umbenennen, Auge zum Aus- und Einblenden.</div>
     <div class="hsecs" id="hSecs">
       <div class="hs wide" data-sec="overview"><div class="ov" id="hOv"><span class="ovt"><span class="sk" style="width:60%"></span></span><span class="ovt"><span class="sk" style="width:60%"></span></span><span class="ovt"><span class="sk" style="width:60%"></span></span><span class="ovt"><span class="sk" style="width:60%"></span></span></div></div>
+      <div class="hs wide" data-sec="apps"><div class="apps" id="hApps"></div></div>
       <div class="hs wide" data-sec="tag"><div class="card daycard">
         <div class="card-h"><h2><span data-t="tag">Mein Tag</span></h2><span class="cnt" id="dayDate"></span><div class="dayacts"><button class="minibtn" type="button" id="dayPlan" hidden>Tag planen</button><button class="minibtn" type="button" id="dayEdit">Ablauf</button></div></div>
         <div class="daysum" id="daySum"></div>
@@ -1117,7 +1208,7 @@ body::before { background: transparent; }
       <div class="hs" data-sec="agenda"><div class="card">
         <div class="card-h"><h2><span data-t="agenda">Kalender</span></h2><button class="mtitle sm" id="cTitle" type="button" aria-expanded="false" aria-label="Monatsansicht umschalten"></button></div>
         <div class="calhead">
-          <div class="seg" id="cMode" role="group" aria-label="Ansicht"><button type="button" data-m="liste" aria-pressed="true">Liste</button><button type="button" data-m="tag" aria-pressed="false">Tag</button><button type="button" data-m="monat" aria-pressed="false">Monat</button></div>
+          <div class="seg" id="cMode" role="group" aria-label="Ansicht"><button type="button" data-m="tag" aria-pressed="false">Tag</button><button type="button" data-m="woche" aria-pressed="true">Woche</button><button type="button" data-m="monat" aria-pressed="false">Monat</button><button type="button" data-m="liste" aria-pressed="false">Liste</button></div>
           <div class="calnav"><button class="round" id="cPrev" type="button" aria-label="Zurück"></button><button class="pillbtn" id="cToday" type="button">Heute</button><button class="round" id="cNext" type="button" aria-label="Weiter"></button></div>
         </div>
         <div id="cYear" class="small faint"></div>
@@ -1245,7 +1336,7 @@ body::before { background: transparent; }
 
   /* ---------- Daten ---------- */
   const COLS = ["tasks", "events", "projects", "log", "sync", "meta", "habits", "habitlog", "meals"];
-  const S = { tasks: [], events: [], projects: [], log: [], sync: [], meta: [], habits: [], habitlog: [], meals: [], dragging: false, loaded: false, area: "alle", cal: { mode: "liste", sel: null }, tf: "alle", ta: "alle" };
+  const S = { tasks: [], events: [], projects: [], log: [], sync: [], meta: [], habits: [], habitlog: [], meals: [], dragging: false, loaded: false, area: "alle", cal: { mode: "woche", sel: null }, tf: "alle", ta: "alle" };
   let db = null; const mem = Object.fromEntries(COLS.map((c) => [c, new Map()]));
   const store = {
     async add(col, data) { if (db) return (await db.collection(col).add(data)).id; const id = Math.random().toString(36).slice(2, 9); mem[col].set(id, data); pull(col); return id; },
@@ -1437,7 +1528,7 @@ body::before { background: transparent; }
 
     const card = $("hTripCard");
     card.parentElement.classList.toggle("nodata", !onTrip); if (onTrip) $("hTrip").replaceChildren(...tripWidget(tr, 3));
-    renderMealWidget(); renderHabitWidget(); renderDay(); applyHomeLayout();
+    renderMealWidget(); renderHabitWidget(); renderDay(); renderApps(); applyHomeLayout();
     $("hProjects").replaceChildren(...sortedProjects().map(projCard), h("button", { class: "pc add", type: "button", onclick: () => projectSheet() }, icon("plus"), "Projekt"));
   }
   function projCard(p) {
@@ -1509,6 +1600,23 @@ body::before { background: transparent; }
         h("div", { class: "agenda" }, dayBlock(c.sel, true)));
       return;
     }
+    if (c.mode === "woche") {
+      const ws = mon(sel), HH = 34, toMin = (x) => { const [H, M] = x.split(":").map(Number); return H * 60 + M; };
+      const days = Array.from({ length: 7 }, (_, i) => iso(add(ws, i)));
+      const head = h("div", { class: "wkh" }, h("span"), days.map((d, i) => h("button", { type: "button", class: "wkd" + (d === t ? " today" : "") + (d === c.sel ? " sel" : ""), onclick: () => { c.sel = d; c.mode = "tag"; renderCal(); } }, h("span", { text: WD[i] }), h("b", { text: P(d).getDate() }))));
+      const allr = h("div", { class: "wka" }, h("span", { class: "wkl", text: "ganzt." }), days.map((d) => { const st = stationOn(d); const ad = evOn(d).filter((e) => !e.start); const tk = calTodos(d).length;
+        return h("div", { class: "wkac" }, st ? h("span", { class: "wkst" + (st.status === "offen" ? " open" : ""), text: st.name }) : null, ad.map((e) => h("button", { type: "button", class: "wkchip", onclick: () => eventSheet(e), text: e.title })), tk ? h("button", { type: "button", class: "wkchip task", onclick: () => { c.sel = d; c.mode = "tag"; renderCal(); }, text: tk + (tk === 1 ? " To-do" : " To-dos") }) : null); }));
+      const body2 = h("div", { class: "wkb" });
+      const grid = h("div", { class: "wkg", style: `height:${24 * HH}px` }, h("div", { class: "wkhours" }, Array.from({ length: 24 }, (_, i) => h("span", { style: `top:${i * HH}px`, text: i ? pad(i) + ":00" : "" }))));
+      days.forEach((d) => { const col = h("div", { class: "wkcol" + (d === t ? " today" : "") });
+        evOn(d).filter((e) => e.start).forEach((e) => { const a = toMin(e.start), b = e.end ? Math.max(toMin(e.end), a + 30) : a + 60; col.append(h("button", { type: "button", class: "wkev" + (areaOf(e) === "arbeit" ? " work" : ""), style: `top:${a / 60 * HH}px;height:${Math.max(18, (b - a) / 60 * HH - 2)}px`, onclick: () => eventSheet(e) }, h("b", { text: e.title }), h("span", { text: e.start + (e.end ? "–" + e.end : "") }))); });
+        mealSlots().forEach((sl) => { const m = mealOf(d, sl.id); if (m && m.what) { const a = toMin(sl.time); col.append(h("button", { type: "button", class: "wkev meal", style: `top:${a / 60 * HH}px;height:${HH - 4}px`, onclick: () => mealSheet(d, sl) }, h("b", { text: m.what }), h("span", { text: sl.name }))); } });
+        if (d === t) { const ln = localNow(TZ); col.append(h("div", { class: "nowline", style: `top:${(ln.h * 60 + ln.m) / 60 * HH}px` })); }
+        grid.append(col); });
+      body2.append(grid); body.append(h("div", { class: "wkv" }, head, allr, body2)); swipe(body2, (dir) => { c.sel = iso(add(sel, 7 * dir)); renderCal(); });
+      requestAnimationFrame(() => { body2.scrollTop = 7 * HH; });
+      return;
+    }
     const ws = mon(sel); const g = h("div", { class: "wstrip" });
     for (let i = 0; i < 7; i++) { const d = iso(add(ws, i));
       g.append(h("button", { class: "wd" + (d === t ? " today" : "") + (d === c.sel ? " sel" : "") + (i > 4 ? " we" : ""), type: "button", onclick: () => { c.sel = d; buzz(); renderCal(); }, "aria-label": fmt(d, { weekday: "long", day: "numeric", month: "long" }) }, h("span", { class: "n", text: WD[i] }), h("span", { class: "d", text: P(d).getDate() }), dots(d))); }
@@ -1544,7 +1652,7 @@ body::before { background: transparent; }
   function calShift(dir) { const c = S.cal, sel = P(c.sel || today()); c.sel = c.mode === "monat" ? iso(new Date(sel.getFullYear(), sel.getMonth() + dir, 1)) : c.mode === "tag" ? iso(add(sel, dir)) : iso(add(sel, 7 * dir)); renderCal(); }
   $("cPrev").onclick = () => calShift(-1); $("cNext").onclick = () => calShift(1);
   $("cToday").onclick = () => { S.cal.sel = today(); renderCal(); };
-  $("cTitle").onclick = () => { S.cal.mode = S.cal.mode === "monat" ? "liste" : "monat"; renderCal(); };
+  $("cTitle").onclick = () => { S.cal.mode = S.cal.mode === "monat" ? "woche" : "monat"; renderCal(); };
   document.querySelectorAll("#cMode button").forEach((b) => b.onclick = () => { S.cal.mode = b.dataset.m; renderCal(); });
   document.addEventListener("keydown", (e) => { if (curView === "kalender" && !$("sheetRoot").children.length && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { if (e.key === "ArrowLeft") calShift(-1); if (e.key === "ArrowRight") calShift(1); } });
 
@@ -1683,11 +1791,13 @@ body::before { background: transparent; }
       h("button", { class: "edb", type: "button", "aria-label": "Nach unten", onclick: () => mv(1) }, icon("adown")),
       h("button", { class: "edb" + (l.hidden ? " off" : ""), type: "button", "aria-label": l.hidden ? "Einblenden" : "Ausblenden", onclick: () => { l.hidden = !l.hidden; saveLayout(key, L); } }, icon(l.hidden ? "eyeoff" : "eye")));
   }
-  const HOME_SECS = [["overview", "Überblick"], ["tag", "Mein Tag"], ["next", "Als Nächstes"], ["fokus", "To-dos"], ["agenda", "Kalender"], ["essen", "Essen"], ["habits", "Gewohnheiten"], ["reise", "Reise"], ["projekte", "Projekte"]];
+  const HOME_SECS = [["overview", "Überblick"], ["apps", "Apps"], ["tag", "Mein Tag"], ["next", "Als Nächstes"], ["fokus", "To-dos"], ["agenda", "Kalender"], ["essen", "Essen"], ["habits", "Gewohnheiten"], ["reise", "Reise"], ["projekte", "Projekte"]];
   let editHome = false, editMenu = false;
+  function fitSize() { const el = $("hSecs"); if (!el || !document.body.classList.contains("fit")) return; const top = el.getBoundingClientRect().top + window.scrollY; document.documentElement.style.setProperty("--fitH", Math.max(420, innerHeight - top - 14) + "px"); }
+  window.addEventListener("resize", () => requestAnimationFrame(fitSize));
   function applyHomeLayout() {
     const box = $("hSecs"); const L = layoutOf("home", HOME_SECS);
-    document.body.classList.toggle("edit-home", editHome); $("hEditHint").hidden = !editHome;
+    document.body.classList.toggle("edit-home", editHome); $("hEditHint").hidden = !editHome; document.body.classList.toggle("fit", !editHome && curView === "heute");
     const eb = $("hEdit"); eb.replaceChildren(icon(editHome ? "tick" : "edit")); eb.classList.toggle("on", editHome); eb.setAttribute("aria-label", editHome ? "Anpassen beenden" : "Startseite anpassen");
     L.forEach((l) => {
       const el = box.querySelector(`:scope > [data-sec="${l.id}"]`); if (!el) return; box.append(el);
@@ -1695,10 +1805,30 @@ body::before { background: transparent; }
       const old = el.querySelector(":scope > .edbar"); if (old) old.remove();
       if (editHome) el.prepend(editBar(l, L, "home"));
     });
+    requestAnimationFrame(fitSize);
     if (editHome) makeSortable(box, ".hs", ".grip", (ids) => { const n = ids.map((id) => L.find((l) => l.id === id)).filter(Boolean); saveLayout("home", n); });
   }
 
 
+
+  /* ---------- App-Umschalter (Artefakte) ---------- */
+  function appList() {
+    const m = meta("apps"); const items = m && Array.isArray(m.items) ? m.items.slice() : [];
+    const key = (u) => (u || "").split("#")[0];
+    sortedProjects().forEach((p) => { if (safeUrl(p.url) && p.id !== "nico-os" && !items.some((a) => key(a.url) === key(p.url))) items.push({ name: p.name, url: p.url, short: monogram(p.name) }); });
+    return items.filter((a) => safeUrl(a.url));
+  }
+  function renderApps() {
+    const box = $("hApps"); if (!box) return;
+    box.replaceChildren(h("span", { class: "appsl", text: "Apps" }), ...appList().map((a) => h("a", { class: "appc", href: a.url, target: "_blank", rel: "noopener", title: a.name + " öffnen" }, h("span", { class: "appi", text: a.short || monogram(a.name) }), h("span", { class: "appn", text: a.name }), icon("link"))),
+      h("button", { class: "appc add", type: "button", onclick: appSheet, "aria-label": "App hinzufügen" }, icon("plus")));
+  }
+  function appSheet() {
+    const name = h("input", { class: "bigin", placeholder: "Name", "aria-label": "Name" }); const url = h("input", { type: "url", placeholder: "https://claude.ai/artifact/…" });
+    const cur = (meta("apps") || {}).items || [];
+    sheet("App verknüpfen", [name, h("div", { class: "fgroup" }, frow("link", "Link", url)), cur.length ? h("div", { class: "small muted", text: "Verknüpft: " + cur.map((a) => a.name).join(", ") }) : null],
+      [{ label: "Hinzufügen", pri: true, run: async () => { const u = safeUrl(val(url)); if (!val(name) || !u) { toast("Name und https-Link nötig"); return false; } const items = [...cur, { name: val(name), url: u, short: monogram(val(name)) }]; if (db) await db.collection("meta").doc("apps").set({ items }); else { mem.meta.set("apps", { items }); pull("meta"); } } }]);
+  }
   /* ---------- Mein Tag ---------- */
   const routine = () => { const r = meta("routine"); return r && Array.isArray(r.items) ? r.items : []; };
   const routOn = (it, d) => { const wd = P(d).getDay(); return it.days === "werktags" ? wd >= 1 && wd <= 5 : it.days === "wochenende" ? wd === 0 || wd === 6 : true; };
@@ -2191,6 +2321,7 @@ ${text}`;
     VIEWS.forEach((v) => { const el = $("v-" + v); el.hidden = v !== curView; if (v === curView && prev !== curView + (curDetail || "")) { el.classList.remove("enter"); void el.offsetWidth; el.classList.add("enter"); } });
     document.querySelectorAll(".tab").forEach((t) => { if (t.dataset.v === curView) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current"); });
     if (curView !== "heute" && !/^menu/.test(prev)) editHome = false; if (curView !== "menu") editMenu = false;
+    document.body.classList.toggle("fit", curView === "heute" && !editHome);
     renderAll(); window.scrollTo(0, 0); onScroll(); if (jump) goSec(jump);
   }
   window.addEventListener("hashchange", route);
